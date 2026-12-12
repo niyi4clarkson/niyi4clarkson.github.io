@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonlinear Optimization Visualizer · Iyiola Computational Mathematics and Scientific AI Lab</title>
+<meta name="description" content="Nonlinear Optimization Visualizer: an interactive, browser-based computational mathematics application from the Iyiola Computational Mathematics and Scientific AI Lab, Morgan State University.">
+<link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/lab.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
+</head>
+<body class="lab-standalone">
+<header><a href="../../index.html#/lab">◂ Iyiola Computational Mathematics and Scientific AI Lab</a><nav><a href="../../index.html">Home</a><a href="../../index.html#/research">Research</a><a href="../../index.html#/lab">All applications</a></nav></header>
+<main><div id="app"><noscript>This application requires JavaScript.</noscript></div></main>
+<footer>Olaniyi Samuel Iyiola, Ph.D. · Department of Mathematics, Morgan State University · Educational and research demonstration</footer>
+<script src="../shared/lab-core.js"></script>
+<script src="app.js"></script>
+<script>
+  function start() { OSILab.mount("optimization", document.getElementById("app"), { base: "../../" }); }
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+</script>
+</body>
+</html>

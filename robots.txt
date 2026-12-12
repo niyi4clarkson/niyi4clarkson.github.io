@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://niyi4clarkson.github.io/sitemap.xml

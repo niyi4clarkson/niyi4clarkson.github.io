@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://niyi4clarkson.github.io/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://niyi4clarkson.github.io/assets/documents/public-cv.pdf</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://niyi4clarkson.github.io/apps/mittag-leffler/index.html</loc></url>
+  <url><loc>https://niyi4clarkson.github.io/apps/reaction-diffusion/index.html</loc></url>
+  <url><loc>https://niyi4clarkson.github.io/apps/optimization/index.html</loc></url>
+  <url><loc>https://niyi4clarkson.github.io/apps/fractional-models/index.html</loc></url>
+  <url><loc>https://niyi4clarkson.github.io/apps/image-restoration/index.html</loc></url>
+  <url><loc>https://niyi4clarkson.github.io/apps/epidemiology/index.html</loc></url>
+  <url><loc>https://niyi4clarkson.github.io/apps/machine-learning/index.html</loc></url>
+  <url><loc>https://niyi4clarkson.github.io/apps/rational-approximation/index.html</loc></url>
+</urlset>
