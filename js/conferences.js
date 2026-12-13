@@ -129,6 +129,15 @@ SITE.conferences = [
     ],
     match: { pres: /Infinite Possibilities/, photo: /-ipc25-/ } },
 
+  { id: "fuoye-icammda-2024", name: "ICAMMDA One-Day Seminar, Federal University Oye-Ekiti", short: "FUOYE keynote 2024", date: "2024-11-14", when: "November 14, 2024",
+    where: "Department of Mathematics, Federal University Oye-Ekiti (FUOYE), Ekiti State, Nigeria", kind: "Keynote",
+    role: "Keynote speaker at a one-day seminar organized by the International Centre for Applied Mathematical Modelling and Data Analytics (ICAMMDA) with the FUOYE Department of Mathematics, at the invitation of Prof. Emmanuel Afolabi Bakare, Director of ICAMMDA. The two-day visit included meetings with the Head of Mathematics, the Dean and the Vice-Chancellor on future collaboration.",
+    talks: [
+      { who: ["iyiola"], title: "Generalized Differential Equations: Numerical Solutions and Applications in Biological Models", detail: "Keynote presentation: numerical solution of generalized (fractional) differential equations and their applications in biological models.", topics: ["fnum"] }
+    ],
+    photoSet: "fuoye2024",
+    match: {} },
+
   { id: "nam-mathfest-2024", name: "NAM Undergraduate MATHFest XXXIV", short: "NAM MATHFest 2024", date: "2024-09-14", when: "September 2024",
     where: "Prairie View A&M University, Texas", kind: "Conference",
     role: "Attended with doctoral students. Group members received three Outstanding Graduate Oral Presentation awards (one 1st place and two 3rd place).",
