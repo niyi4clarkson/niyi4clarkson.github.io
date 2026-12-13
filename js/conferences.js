@@ -98,6 +98,12 @@ SITE.conferences = [
     students: ["amara-eze"],
     match: { pres: /JMM 2026/, photo: /-jmm26-/ } },
 
+  { id: "csgs-2026", name: "Council of Southern Graduate Schools (CSGS) 2026 Annual Conference: Three Minute Thesis Competition", short: "CSGS 2026 3MT", date: "2026-02-01", when: "February 2026",
+    where: "Baton Rouge, Louisiana", kind: "Conference",
+    role: "Ph.D. student Madushi Wickramasinghe represented Morgan State University in the regional Three Minute Thesis (3MT) competition, presenting her G-FETD-GRDP-PC method for time-fractional reaction-diffusion equations.",
+    students: ["madushi-wickramasinghe"],
+    match: { pres: /CSGS/, photo: /-csgs26-/, award: /Southern Graduate Schools/ } },
+
   { id: "diods-2026", name: "Driving the Impact of Data Science (DIoDS) Conference", short: "DIoDS 2026", date: "2026-02-15", when: "February 2026",
     where: "Harvey Mudd College, Claremont, California", kind: "Conference",
     role: "Attended (DIoDS travel support). Ph.D. student Amara Eze presented her research.",
