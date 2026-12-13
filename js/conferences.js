@@ -160,14 +160,15 @@ SITE.conferences = [
     students: ["amara-eze", "odirachukwunma-ugwu", "madushi-wickramasinghe"],
     match: { pres: /(^|[^-])CAARMS 2024/, photo: /-caarms24-/, award: /CAARMS 2024/ } },
 
-  { id: "siam-la24", name: "SIAM Conference on Applied Linear Algebra (LA24)", short: "SIAM LA24", date: "2024-05-13", when: "May 2024",
+  { id: "siam-la24", name: "SIAM Conference on Applied Linear Algebra (LA24)", short: "SIAM LA24", date: "2024-05-13", when: "May 13–17, 2024",
     where: "Sorbonne Université, Paris, France", kind: "Conference",
-    role: "Speaker. Attended with doctoral students, who gave talks on bilevel variational inequalities and split variational inclusion problems.",
-    funding: "Morgan State University travel support",
+    role: "Speaker. Attended with three Ph.D. students, Amara Eze, Madushi Wickramasinghe and Odirachukwunma Ugwu, who gave talks on May 15 on variational inclusion, split variational inclusion and bilevel variational inequality problems.",
+    students: ["amara-eze", "madushi-wickramasinghe", "odirachukwunma-ugwu"],
     talks: [
-      { who: ["iyiola"], title: "Generalized Mittag-Leffler Functions and Their Rational Approximations with Real Distinct Poles", detail: "Talk.", topics: ["fnum"] }
+      { who: ["iyiola"], title: "Generalized Mittag-Leffler Functions and Its Rational Approximations with Real Distinct Poles", detail: "Talk, May 17, 2024.", topics: ["fnum"] }
     ],
-    match: { pres: /LA24/ } }
+    photoSet: "la24",
+    match: { pres: /LA24/, photo: /-la24-/ } }
 ];
 
 /* Topic keywords used to tag presentations automatically (ids from SITE.topicLabels). */
