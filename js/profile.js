@@ -185,7 +185,7 @@ SITE.teaching = {
 
 /* ---------------------------- AWARDS ------------------------------- */
 SITE.awards = [
-  { year: 2026, date: "August 2026", title: "Excellence in Research Award", org: "School of Computer, Mathematical and Natural Sciences, Morgan State University", note: "For excellence in research and scholarship, leadership in the mathematical sciences, and mentorship of graduate students.", featured: true, kind: "research" },
+  { year: 2026, date: "August 2026", title: "Excellence in Research Award (inaugural recipient)", org: "School of Computer, Mathematical and Natural Sciences, Morgan State University", note: "First-ever recipient of the school’s Award for Excellence in Research, presented at the SCMNS Faculty & Staff Awards 2026, for excellence in research and scholarship, leadership in the mathematical sciences, and mentorship of graduate students. Dedicated to his graduate students and collaborators.", featured: true, kind: "research" },
   { year: 2026, date: "May 2026", title: "Faculty Mentoring Award", org: "Morgan State University", note: "For outstanding mentorship in the Department of Mathematics.", featured: true, kind: "mentoring" },
   { year: 2025, date: "2021, 2022, 2023, 2024, 2025", title: "World's Top 2% Scientists (five consecutive years)", org: "Stanford University & Elsevier ranking", note: "Ranked among the top 2% of scientists worldwide by citations and other metrics, 2021–2025 (as reported in CV).", featured: true, kind: "research" },
   { year: 2024, date: "May 2024", title: "Faculty Service Award", org: "Morgan State University", note: "Special Chairman’s Award, Department of Mathematics, for outstanding service to the department.", featured: true, kind: "service" },

@@ -67,11 +67,11 @@ SITE.conferences = [
     role: "Attended. Theme: Human–AI Collaboration: Empowerment, Agency, and Belonging.",
     match: { pres: /NSEA/, award: /NSEA/ } },
 
-  { id: "icm-satellite-2026", name: "ICM 2026 Satellite Conference: Industrial and Computational Mathematics (ICM@ICM)", short: "ICM Satellite 2026", date: "2026-06-15", when: "June 2026",
+  { id: "icm-satellite-2026", name: "ICM 2026 Satellite Conference: Industrial and Computational Mathematics (ICM@ICM)", short: "ICM Satellite 2026", date: "2026-06-01", when: "June 1–5, 2026",
     where: "Department of Mathematics, Morgan State University, Baltimore, Maryland", kind: "Conference (organizer)",
     role: "Committee Chair and organizer of “Industrial and Computational Mathematics: Interdisciplinary Approaches to Numerical Analysis and Scientific Computing”, a satellite conference of the International Congress of Mathematicians.",
     project: "icm-satellite-2026",
-    match: { pres: /ICM 2026 Satellite|ICM@ICM/, award: /ICM\) Satellite/ } },
+    match: { pres: /ICM 2026 Satellite|ICM@ICM/, photo: /-icmicm26-/, award: /ICM\) Satellite/ } },
 
   { id: "caarms-2026", name: "CAARMS 2026: Conference for African-American Researchers in the Mathematical Sciences", short: "CAARMS 2026", date: "2026-06-29", when: "June 2026",
     where: "Princeton University, Princeton, New Jersey", kind: "Conference",
