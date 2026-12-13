@@ -131,24 +131,34 @@ SITE.conferences = [
 
   { id: "fuoye-icammda-2024", name: "ICAMMDA One-Day Seminar, Federal University Oye-Ekiti", short: "FUOYE keynote 2024", date: "2024-11-14", when: "November 14, 2024",
     where: "Department of Mathematics, Federal University Oye-Ekiti (FUOYE), Ekiti State, Nigeria", kind: "Keynote",
-    role: "Keynote speaker at a one-day seminar organized by the International Centre for Applied Mathematical Modelling and Data Analytics (ICAMMDA) with the FUOYE Department of Mathematics, at the invitation of Prof. Emmanuel Afolabi Bakare, Director of ICAMMDA. The two-day visit included meetings with the Head of Mathematics, the Dean and the Vice-Chancellor on future collaboration.",
+    role: "Keynote speaker at a one-day seminar organized by the International Centre for Applied Mathematical Modelling and Data Analytics (ICAMMDA) with the FUOYE Department of Mathematics, at the invitation of Prof. Emmanuel Afolabi Bakare, Director of ICAMMDA. Part of the same November 2024 visit to Nigeria as his invited talk at the University of Ibadan (November 13). The two-day visit included meetings with the Head of Mathematics, the Dean and the Vice-Chancellor on future collaboration.",
     talks: [
       { who: ["iyiola"], title: "Generalized Differential Equations: Numerical Solutions and Applications in Biological Models", detail: "Keynote presentation: numerical solution of generalized (fractional) differential equations and their applications in biological models.", topics: ["fnum"] }
     ],
     photoSet: "fuoye2024",
     match: {} },
 
-  { id: "nam-mathfest-2024", name: "NAM Undergraduate MATHFest XXXIV", short: "NAM MATHFest 2024", date: "2024-09-14", when: "September 2024",
+  { id: "ui-research-visit-2024", name: "Research visit and invited talk, Department of Mathematics, University of Ibadan", short: "University of Ibadan 2024", date: "2024-11-13", when: "November 13, 2024 (visit November 9–19, 2024)",
+    where: "Department of Mathematics, University of Ibadan, Ibadan, Nigeria", kind: "Invited talk",
+    role: "Invited speaker during a research visit to the Department of Mathematics, at the invitation of Prof. Ezekiel Olusola Ayoola, Prof. Peter Arawomo and the Head of Department, Prof. Murphy E. Egwe. Part of the same November 2024 visit to Nigeria as the ICAMMDA keynote at Federal University Oye-Ekiti (November 14).",
+    talks: [
+      { who: ["iyiola"], title: "Fractional Calculus: Numerical Solutions and Applications in Biological Models", detail: "Invited talk: numerical methods for fractional differential equations and how they help explain complex biological systems.", topics: ["fnum"] }
+    ],
+    photoSet: "ibadan2024",
+    match: {} },
+
+  { id: "nam-mathfest-2024", name: "NAM Undergraduate MATHFest XXXIV", short: "NAM MATHFest 2024", date: "2024-09-14", when: "September 13–15, 2024",
     where: "Prairie View A&M University, Texas", kind: "Conference",
-    role: "Attended with doctoral students. Group members received three Outstanding Graduate Oral Presentation awards (one 1st place and two 3rd place).",
-    funding: "National Association of Mathematicians travel support",
+    role: "Attended with doctoral students, who gave oral presentations on September 14. Madushi Wickramasinghe won 1st Place in the Outstanding Graduate Oral Presentation competition for “Efficient Generalized Exponential Integrator Scheme for Solving Non-integer Order Differential Equations”, and Amara Eze and Odirachukwunma Ugwu won 3rd Place for “A Novel Approach for Solving Image Reconstruction Problem”.",
+    students: ["madushi-wickramasinghe", "amara-eze", "odirachukwunma-ugwu"],
     match: { pres: /MATHFest 2024/, photo: /-mathfest24-/, award: /MATHFest 2024/ } },
 
   { id: "caarms-2024", name: "CAARMS 2024: Conference for African-American Researchers in the Mathematical Sciences", short: "CAARMS 2024", date: "2024-06-20", when: "June 2024",
     where: "Tufts University, Massachusetts", kind: "Conference",
-    role: "Attended with doctoral students, who presented posters and talks on bilevel variational inequalities and exponential integrators. Two received Angela E. Grant, PhD Poster Awards.",
+    role: "Attended with doctoral students, who presented posters and talks on bilevel variational inequalities, variational inclusions and exponential integrators. Amara Eze (Best Modeling) and Odirachukwunma Ugwu (Best Algorithm) received Angela E. Grant, PhD Poster Awards.",
     funding: "CAARMS 2024 travel support",
-    match: { pres: /(^|[^-])CAARMS 2024/, award: /CAARMS 2024/ } },
+    students: ["amara-eze", "odirachukwunma-ugwu", "madushi-wickramasinghe"],
+    match: { pres: /(^|[^-])CAARMS 2024/, photo: /-caarms24-/, award: /CAARMS 2024/ } },
 
   { id: "siam-la24", name: "SIAM Conference on Applied Linear Algebra (LA24)", short: "SIAM LA24", date: "2024-05-13", when: "May 2024",
     where: "Sorbonne Université, Paris, France", kind: "Conference",
