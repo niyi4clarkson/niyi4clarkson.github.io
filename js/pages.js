@@ -679,6 +679,7 @@
       if (!m.photo.test((window.__IMGPATH && window.__IMGPATH[g.src]) || g.src) || (m.caption && !m.caption.test(g.caption))) return;
       owners.add(s.id); if (seen.has(g.src)) return; seen.add(g.src); photos.push(g);
     }));
+    ((S.photoSets || {})[c.photoSet] || []).forEach(g => { if (!seen.has(g.src)) { seen.add(g.src); photos.push(g); } });
     photos.sort((a, b) => (b.highlight ? 1 : 0) - (a.highlight ? 1 : 0));
     const awards = m.award ? S.studentAwards.filter(a => m.award.test(a.event + " " + a.date)) : [];
     const att = new Set([...pres.flatMap(p => p.presenters), ...owners, ...awards.map(a => a.student), ...(c.students || [])]);

@@ -29,6 +29,21 @@ SITE.conferences = [
     students: ["amara-eze"],
     match: { photo: /-icerm26-/, caption: /December 2026/ } },
 
+  { id: "asa-colloquium-2026", name: "ASA Student Chapter Colloquium, Fall 2026", short: "ASA Colloquium 2026", date: "2026-10-08", when: "October 8, 2026",
+    where: "Carnegie Hall, Morgan State University, Baltimore, Maryland", kind: "Colloquium",
+    role: "Invited speaker at the American Statistical Association Student Chapter's second in-person meeting and colloquium, with Prof. Xuming Xie.",
+    talks: [
+      { who: ["iyiola"], title: "Fractional Dynamics in Probability and Statistics: Diffusion, Counting Processes, and Reliability", detail: "Invited colloquium talk: long waiting times, Mittag-Leffler waiting times, subdiffusion and fractional Poisson processes, reliability and survival.", topics: ["fnum"] }
+    ],
+    photoSet: "asa2026",
+    match: {} },
+
+  { id: "snas-2026", name: "5th SNAS Interdisciplinary Research Conference (SNAS 2026)", short: "SNAS 2026", date: "2026-10-15", when: "October 2026",
+    where: "George Mason University, Arlington, Virginia", kind: "Conference",
+    role: "Attended with Ph.D. student Amara Eze, who presented a poster on kidney disease prediction with machine learning and inertial equilibrium algorithms. Theme: “Trustworthy Innovation, Learning, and Human Development in the Age of Intelligent Systems.”",
+    funding: "Society of North American Scholars doctoral research grant (Amara Eze)",
+    match: { pres: /SNAS/, photo: /-snas26-/ } },
+
   { id: "siam-mds-2026", name: "SIAM Conference on Mathematics of Data Science (MDS26)", short: "SIAM MDS26", date: "2026-11-19", when: "November 2026",
     where: "Salt Lake City, Utah", kind: "Conference",
     role: "Attended with Ph.D. student Amara Eze, who gave a talk on a self-adaptive inertial Mann-type algorithm for image reconstruction.",
