@@ -134,6 +134,7 @@
           <button type="button" class="btn ghost sm" data-act="bib" data-id="${p.id}" aria-expanded="false">BibTeX</button>
           <button type="button" class="btn ghost sm" data-act="bibdl" data-id="${p.id}">${ICON.download} Download BibTeX</button>
           ${p.pdf ? `<a class="btn sm" href="${esc(p.pdf)}" download title="Open-access article, ${esc(p.license || "")}">${ICON.download} Download PDF (open access${p.license ? ", " + esc(p.license) : ""})</a>` : p.openAccess && p.doi ? ext("https://doi.org/" + p.doi, ICON.ext + " Free full text (open access)", "btn sm") : ""}
+          ${(S.students || []).flatMap(st => (st.apps || []).filter(a => a.paper === p.id && a.demo).map(a => ext(a.demo, ICON.play + " Interactive explorer (" + esc(st.name) + ")", "btn ghost sm"))).join("")}
           ${(d => d ? `<a class="btn ghost sm" href="#/research/${d.id}/figures">Figures from this paper</a>` : "")(S.directions.find(d => (d.figures || []).some(f => f.paper === p.id && f.source === "published")))}
         </div>
         ${rel.length ? `<div class="chips" style="margin-top:.5rem"><span class="small muted" style="align-self:center">Related:</span>${rel.join("")}</div>` : ""}
@@ -354,7 +355,7 @@
       ${reviewNotice()}
       <div class="profile-head card" style="margin-bottom:1.5rem">${App.avatar(s, true)}<div style="flex:1;min-width:240px">
         <p class="meta" style="margin:0">${esc(s.level)}</p><p style="margin:.2rem 0">${esc(s.university)}</p>
-        <div class="chips"><a class="chip gray" href="#/research/${dirRoute[s.direction]}">${esc(dirLabel[s.direction] || "")}</a>${s.cohort ? `<span class="chip gray">${esc(s.cohort)}</span>` : ""}</div></div>
+        <div class="chips"><a class="chip gray" href="#/research/${dirRoute[s.direction]}">${esc(dirLabel[s.direction] || "")}</a>${s.cohort ? `<span class="chip gray">${esc(s.cohort)}</span>` : ""}</div>${s.website ? `<div class="btn-row" style="margin-top:.6rem">${ext(s.website, ICON.ext + " Personal website", "btn ghost sm")}</div>` : ""}</div>
         <dl class="kv" style="flex:1;min-width:260px">${s.mentorship.map(m => `<dt>${esc(m.level)}</dt><dd>${m.type === "co-supervised" ? "Co-supervised" + (m.with ? " with " + esc(m.with) : "") : "Supervised by Prof. Iyiola"} · ${esc(m.period)} · ${esc(m.institution)}</dd>`).join("")}</dl>
       </div>
       <div data-tabs>
@@ -493,7 +494,7 @@
         <h2 style="font-size:1.2rem;margin:.6rem 0 .3rem">${a.n}. ${esc(a.title)}</h2><p class="small">${esc(a.summary)}</p><div class="chips">${a.tags.map(t => `<span class="chip gray">${esc(t)}</span>`).join("")}</div>
         <div class="btn-row"><a class="btn sm" href="#/lab/${a.id}">${ICON.play} Launch</a><a class="btn ghost sm" href="#/lab/${a.id}/full">Full screen</a><a class="btn ghost sm" href="apps/${a.id}/app.js" data-src="${a.id}" target="_blank" rel="noopener">${ICON.code} Source</a></div></article>`).join("")}</div>
       <div class="note-box" style="margin-top:2rem"><strong>Scope.</strong> These applications are teaching and research-exploration tools. Each one documents its mathematical model, numerical method and limitations. The epidemiology and machine-learning applications use synthetic or illustrative inputs and are not clinical, forecasting or decision-support tools.</div>
-      ${stuApps.length ? `<h2 style="margin-top:2.5rem">Student applications</h2><div class="grid c3">${stuApps.map(x => `<article class="card"><h3 style="font-size:1.05rem">${esc(x.title)}</h3><p class="small muted"><a href="#/students/${x.student.id}">${esc(x.student.name)}</a></p>${x.status === "available" ? (x.appId ? `<a class="btn sm" href="#/lab/${x.appId}">Launch</a>` : ext(x.demo, "Launch", "btn sm")) : ""}</article>`).join("")}</div>` : ""}
+      ${stuApps.length ? `<h2 style="margin-top:2.5rem">Student applications</h2><div class="grid c3">${stuApps.map(x => `<article class="card"><h3 style="font-size:1.05rem">${esc(x.title)}</h3><p class="small muted"><a href="#/students/${x.student.id}">${esc(x.student.name)}</a></p>${x.status === "available" ? (x.appId ? `<a class="btn sm" href="#/lab/${x.appId}">Launch</a>` : x.demo ? ext(x.demo, "Launch", "btn sm") : x.source ? ext(x.source, "Source code", "btn ghost sm") : "") : ""}</article>`).join("")}</div>` : ""}
     </div></section>`;
     return { title: "Computational Lab", html, description: "Interactive computational mathematics applications: Mittag-Leffler functions, reaction-diffusion, optimization, fractional models, image restoration, epidemiology, machine learning and rational approximation." };
   });
