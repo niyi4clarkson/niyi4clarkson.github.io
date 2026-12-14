@@ -110,13 +110,13 @@ SITE.conferences = [
     funding: "DIoDS travel support",
     match: { pres: /DIoDS/ } },
 
-  { id: "siam-an25", name: "Third Joint SIAM/CAIMS Annual Meetings (AN25)", short: "SIAM AN25", date: "2025-07-31", when: "July–August 2025",
+  { id: "siam-an25", name: "Third Joint SIAM/CAIMS Annual Meetings (AN25)", short: "SIAM AN25", date: "2025-07-31", when: "July 28 – August 1, 2025",
     where: "Palais des congrès de Montréal, Québec, Canada", kind: "Conference",
-    role: "Invited speaker and mini-symposium organizer. Former Ph.D. student Madushi Wickramasinghe presented her doctoral research.",
+    role: "Invited speaker and co-organizer, with Bruce A. Wade (University of Louisiana at Lafayette), of minisymposium MS128. Former Ph.D. student Madushi Wickramasinghe presented her doctoral research.",
     funding: "U.S. National Science Foundation travel support",
     talks: [
       { who: ["iyiola"], title: "Enhancing Machine Learning Models for Nonlinear Optimization Problems in Biomedical Applications Using Novel Iterative Schemes", detail: "Invited talk.", topics: ["ml", "fp", "bio"] },
-      { who: ["iyiola"], title: "Advancing Computational Frontiers: Machine Learning/Artificial Intelligence and Numerical Algorithms for Nonlinear Optimization and Differential Equations", detail: "Mini-symposium (organizer).", topics: ["ml", "fnum", "vi"] }
+      { who: ["iyiola"], title: "Advancing Computational Frontiers: Machine Learning/Artificial Intelligence and Numerical Algorithms for Nonlinear Optimization and Differential Equations", detail: "Minisymposium MS128 (co-organizer with Bruce A. Wade): machine learning, AI and numerical algorithms for nonlinear optimization and differential equations.", topics: ["ml", "fnum", "vi"] }
     ],
     match: { pres: /AN25/, photo: /-an25-/ } },
 

@@ -98,7 +98,7 @@ SITE.leadership = [
   { role: "Deputy Director", what: "NEERLab, Department of Mathematics, Morgan State University", years: "2023 – present" },
   { role: "Chair", what: "Graduate Comprehensive Examination Committee, Department of Mathematics, Morgan State University", years: "2023 – present" },
   { role: "Minisymposium Co-organizer", what: "Advancing Computational Frontiers: Intelligent Algorithms for Optimization and Differential Equations (MS215, MS216, MS217), 2026 SIAM Conference on Mathematics of Data Science (MDS26), Salt Lake City, Utah, with Qin Sheng, Bruce A. Wade and Abdul Khaliq", years: "2026" },
-  { role: "Mini-symposium Organizer", what: "Advancing Computational Frontiers: ML/AI and Numerical Algorithms for Nonlinear Optimization and Differential Equations, SIAM/CAIMS Annual Meetings (AN25), Montréal", years: "2025" },
+  { role: "Minisymposium Co-organizer", what: "Advancing Computational Frontiers: Machine Learning/Artificial Intelligence and Numerical Algorithms for Nonlinear Optimization and Differential Equations (MS128), Third Joint SIAM/CAIMS Annual Meetings (AN25), Montréal, with Bruce A. Wade", years: "2025" },
   { role: "Graduate Program Coordinator", what: "Professional Science Master's in Applied Mathematics, California University of Pennsylvania", years: "2020 – 2021" },
   { role: "Co-coordinator", what: "Department of Mathematics Colloquium, Clarkson University", years: "2022 – 2023" }
 ];
