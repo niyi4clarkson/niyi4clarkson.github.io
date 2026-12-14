@@ -217,7 +217,7 @@
       <p class="meta" style="margin:0">${esc(s.level)}${s.cohort ? " · " + esc(s.cohort) : ""}</p>
       <p class="small muted" style="margin:.1rem 0 0">${esc(s.university)}</p>
       <p class="topic">${esc(s.topic)}</p>
-      <div class="chips"><span class="chip gray">${esc(dirLabel[s.direction] || "")}</span>${co ? `<span class="chip">Co-supervised</span>` : ""}${inf ? `<span class="chip">Advised informally</span>` : ""}${(s.apps || []).some(a => a.status === "available") ? `<span class="chip navy">Application</span>` : ""}</div>
+      <div class="chips"><span class="chip gray">${esc(dirLabel[s.direction] || "")}</span>${co ? `<span class="chip">Co-supervised</span>` : ""}${inf ? `<span class="chip">Advised informally</span>` : ""}${s.alsoNote ? `<span class="chip">${esc(s.alsoNote)}</span>` : ""}${(s.apps || []).some(a => a.status === "available") ? `<span class="chip navy">Application</span>` : ""}</div>
     </div></article>`;
   };
   const reviewNotice = () => S.studentsReviewNotice ? `<div class="note-box"><strong>Draft for review.</strong> Student profiles are prepared from the CV and appear publicly only after each student has reviewed them and given permission. Photographs are shown only with consent; initials are used otherwise.</div>` : "";
@@ -241,7 +241,7 @@
     const counts = g => all.filter(s => s.group === g).length;
     const head = (label, lead) => App.pageHead(label === "Overview" ? "Research Group &amp; Students" : esc(label), lead, label === "Overview" ? [["Students"]] : [["Students", "#/students"], [label]], P.groupName);
     if (sub && groupRoute[sub]) {
-      const gr = groupRoute[sub], G = all.filter(s => s.group === gr);
+      const gr = groupRoute[sub], G = all.filter(s => s.group === gr).concat(all.filter(s => s.group !== gr && (s.alsoGroups || []).includes(gr)).map(s => Object.assign({}, s, s.alsoAs && s.alsoAs[gr] || {})));
       const html = head(S.studentGroups[gr], gr === "mentees" ? "Doctoral researchers at the University of Louisiana at Lafayette, officially supervised by Prof. Bruce Wade, whom Prof. Iyiola advised informally from a distance. They are not his own doctoral students." : `${G.length} ${G.length === 1 ? "student" : "students"} mentored in the ${esc(P.groupName)}.`) + stuNav(sub) + `
       <section class="section tight"><div class="container">
         <form class="filters" id="stu-filters" onsubmit="return false" aria-label="Filter students">

@@ -288,13 +288,14 @@ SITE.students = [
 
   /* -------------------------- Doctoral alumni ------------------------- */
   { id: "madushi-wickramasinghe", name: "Madushi Wickramasinghe", group: "phd-alumni", public: true, photo: "assets/images/students/madushi-wickramasinghe.jpg", photoConsent: true,
-    level: "Ph.D. (2026); M.S. (2023)", university: "Morgan State University; Clarkson University", status: "Doctoral alumna (Ph.D. 2026)",
+    level: "Ph.D. (2026); M.S. (2023)", university: "Morgan State University; Clarkson University", status: "Doctoral alumna (Ph.D. 2026, Morgan State University); also Prof. Iyiola's M.S. student at Clarkson University (2023)",
     mentorship: [
       { level: "Ph.D.", type: "direct", period: "2023 – 2026", institution: "Morgan State University" },
       { level: "M.S.", type: "direct", period: "2022 – 2023", institution: "Clarkson University" }
     ],
     topic: "Efficient and Accurate Algorithms for Solving Nonlinear Optimization Problems and Generalized Reaction Diffusion Models with Applications",
     mastersTopic: "Padé Rational Approximations to Exponential Matrix: Theory and Applications",
+    alsoGroups: ["masters"], alsoNote: "Also M.S. student (Clarkson)", alsoAs: { masters: { alsoNote: "Continued to Ph.D. at Morgan State", level: "M.S. (2023)", university: "Clarkson University", status: "Master's alumna (M.S. 2023, Clarkson University); continued to a Ph.D. with Prof. Iyiola at Morgan State University (2026)", topic: "Padé Rational Approximations to Exponential Matrix: Theory and Applications", mentorship: [{ level: "M.S.", type: "direct", period: "2022 – 2023", institution: "Clarkson University" }] } },
     interests: ["Rational approximation of Mittag-Leffler functions", "Exponential integrators", "Time-fractional reaction-diffusion", "Split inverse problems", "Variational inclusions"],
     direction: "numerical",
     methods: "Real-pole rational approximations, generalized exponential time differencing, L-stability analysis, Mann-type and Tseng-type splitting algorithms.",
