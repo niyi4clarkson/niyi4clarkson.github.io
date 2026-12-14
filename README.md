@@ -7,7 +7,6 @@ It includes the **Iyiola Research Group** and the **Iyiola Computational Mathema
 - Technology: plain HTML, CSS and JavaScript. There is no backend, no database, no build step and no tracking.
 - Every page has a stable, shareable address. Examples:
   - `#/students/amara-eze/publications`
-  - `#/projects/yale-sumry-2027/background`
   - `#/lab/mittag-leffler`
 
 ---
@@ -214,10 +213,6 @@ Add `{ date: "2027-03-15", type: "invited", title: "...", text: "..." }` to `SIT
 - **Teaching:** `SITE.teaching`.
   - Evaluations live in `evaluations`; keep the period label.
   - Add syllabi with `syllabus: "assets/documents/x.pdf"` on a course.
-
-### Update the Yale SUMRY project
-Edit the `yale-sumry-2027` entry in `SITE.projects` (`js/research.js`). Update `applicationNote` after checking the official Yale page.
-All application links point to Yale's official site.
 
 ### Update the CV
 The site serves your own CV, `assets/documents/public-cv.pdf` (from CV_IYI_Niyi.pdf). The home address, personal phone, personal email and the pending and unfunded proposals are blacked out, and that text is removed from the file, not just hidden. To update it, replace that file with your new PDF, keeping the file name. Remove those private lines first. Any PDF editor's "Redact" tool does this.

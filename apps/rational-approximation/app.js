@@ -1,5 +1,5 @@
 /* Application 8: Special Functions and Rational Approximation Laboratory
-   Designed to be extended by student projects (e.g., Yale SUMRY 2027).
+   Designed to be extended by student projects.
    To add a function: add an entry to FUNCS with
      - params: [{key,label,min,max,step,value}]
      - ref(x, P): reference value (with error estimate) at the evaluation point
@@ -30,7 +30,6 @@
   L.register("rational-approximation", {
     title: "Special Functions and Rational Approximation Laboratory",
     subtitle: "Exponential, Mittag-Leffler, Wright and Miller–Ross functions: verified evaluation, rational approximants, pole structure, error analysis and benchmarking.",
-    badge: "Supports Yale SUMRY 2027",
     build(root) {
       const S = { fn: "ml", P: {}, x0: 0, x1: 20, n: 300, m: 2, nn: 2, pade: true, special: {} };
       Object.keys(FUNCS).forEach(k => FUNCS[k].params.forEach(p => S.P[p.key] = p.value));
@@ -97,7 +96,7 @@
       <ul><li>Mittag-Leffler: \\(E_{\\alpha,\\beta}(z)=\\sum_{k\\ge0}\\frac{z^k}{\\Gamma(\\alpha k+\\beta)}\\).</li>
       <li>Wright: \\(W_{\\lambda,\\mu}(z)=\\sum_{k\\ge0}\\frac{z^k}{k!\\,\\Gamma(\\lambda k+\\mu)}\\), \\(\\lambda>-1\\); e.g. \\(W_{-1/2,1/2}(-x)=\\frac{1}{\\sqrt\\pi}e^{-x^2/4}\\) (the fundamental solution kernel of diffusion).</li>
       <li>Miller–Ross: \\(E_t(\\nu,a)=t^{\\nu}\\sum_{k\\ge0}\\frac{(at)^k}{\\Gamma(\\nu+k+1)}=t^{\\nu}E_{1,\\nu+1}(at)\\), the fractional integral of an exponential.</li></ul>
-      <p>Rational approximations \\(R=p/q\\) are central to time stepping: applied to a matrix argument, a rational function with real distinct poles reduces to independent shifted linear solves. This laboratory is designed to support undergraduate projects such as the Yale SUMRY 2027 project on higher-order rational approximations of special functions.</p>`,
+      <p>Rational approximations \\(R=p/q\\) are central to time stepping: applied to a matrix argument, a rational function with real distinct poles reduces to independent shifted linear solves. This laboratory is designed to support undergraduate research projects on higher-order rational approximations of special functions.</p>`,
       equations: `<p><b>Padé approximant</b> \\([m/n]\\) at \\(w=0\\): \\(p_m(w)/q_n(w)\\) with \\(q_n(0)=1\\) and \\(f(w)q_n(w)-p_m(w)=O(w^{m+n+1})\\). The denominator solves the Toeplitz system \\(\\sum_{j=1}^{n}q_jc_{m+i-j}=-c_{m+i}\\) (\\(i=1,\\dots,n\\)).</p>
       <p><b>Exponential (\\(w=-x\\))</b>: backward Euler \\(1/(1-w)\\) (L-stable, order 1), Crank–Nicolson \\((1+w/2)/(1-w/2)\\) (A-stable, order 2, \\(|R|\\to1\\)), and the real-distinct-pole approximation \\(9/(1-w/3)-8/(1-w/4)\\) (order 2, L-stable) used in ETD-RDP schemes.</p>
       <p><b>Mittag-Leffler</b>: first-order real-pole approximant \\(R_{\\alpha,\\beta}(w)=\\frac{1}{\\Gamma(\\beta)}\\big(1-\\frac{\\Gamma(\\beta)}{\\Gamma(\\alpha+\\beta)}w\\big)^{-1}\\) (Wickramasinghe &amp; Iyiola 2026).</p>`,

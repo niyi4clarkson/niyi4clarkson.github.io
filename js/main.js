@@ -41,7 +41,7 @@
 
   App.profileLinks = function (cls) {
     const L = S.profile.links;
-    const items = [["scholar", "Google Scholar", L.scholar], ["orcid", "ORCID", L.orcid], ["researchgate", "ResearchGate", L.researchgate], ["linkedin", "LinkedIn", L.linkedin], ["github", "GitHub", L.github], ["morgan", "Morgan State profile", L.morgan], ["yale", "Yale SUMRY 2027", L.sumry]];
+    const items = [["scholar", "Google Scholar", L.scholar], ["orcid", "ORCID", L.orcid], ["researchgate", "ResearchGate", L.researchgate], ["linkedin", "LinkedIn", L.linkedin], ["github", "GitHub", L.github], ["morgan", "Morgan State profile", L.morgan]];
     return items.filter(i => i[2]).map(i => `<a class="plink ${cls || ""}" href="${esc(i[2])}" target="_blank" rel="noopener">${ICON[i[0]]}<span>${i[1]}</span><span class="visually-hidden"> (opens in a new tab)</span></a>`).join("");
   };
 
@@ -123,9 +123,9 @@
   const NAV = [
     { label: "Home", href: "#/" },
     { label: "About", match: "about|cv", items: [["Biography", "#/about"], ["Career timeline", "#/about/career"], ["Education", "#/about/education"], ["Leadership & service", "#/about/service"], null, ["Curriculum vitae", "#/cv"], ["Contact", "#/contact"]] },
-    { label: "Research", match: "research|projects", items: [["Research overview", "#/research"], ["I. Numerical Analysis & Nonlocal Evolution", "#/research/numerical-analysis"], ["II. Nonlinear Optimization & Operator Splitting", "#/research/optimization"], ["III. Scientific ML & Inverse Problems", "#/research/sciml"], ["2027–2032 Research Agenda", "#/research/agenda"], null, ["Featured research projects", "#/projects"], ["Yale SUMRY 2027", "#/projects/yale-sumry-2027"], ["SIAM-Simons 2027 (Morgan site)", "#/projects/siam-simons-2027"]] },
+    { label: "Research", match: "research|projects", items: [["Research overview", "#/research"], ["I. Numerical Analysis & Nonlocal Evolution", "#/research/numerical-analysis"], ["II. Nonlinear Optimization & Operator Splitting", "#/research/optimization"], ["III. Scientific ML & Inverse Problems", "#/research/sciml"], ["2027–2032 Research Agenda", "#/research/agenda"], null, ["Featured research projects", "#/projects"], ["SIAM-Simons 2027 (Morgan site)", "#/projects/siam-simons-2027"]] },
     { label: "Publications", match: "publications", items: [["Journal articles (searchable)", "#/publications"], ["Papers by topic", "#/publications/themes"], ["Submitted & in preparation", "#/publications/forthcoming"], ["Books", "#/publications/books"]] },
-    { label: "Students", match: "students|opportunities", items: [["Research group overview", "#/students"], ["Current doctoral students", "#/students/current"], ["Doctoral alumni", "#/students/alumni"], ["Master's students & alumni", "#/students/masters"], ["Undergraduate researchers", "#/students/undergraduate"], ["Photo gallery", "#/students/moments"], ["Committee service", "#/students/committees"], null, ["Student Success Wall", "#/students/success"], ["Summer research programs", "#/students/programs"], ["Join the group", "#/opportunities"]] },
+    { label: "Students", match: "students|opportunities", items: [["Research group overview", "#/students"], ["Current doctoral students", "#/students/current"], ["Doctoral alumni", "#/students/alumni"], ["Master's students & alumni", "#/students/masters"], ["Undergraduate researchers", "#/students/undergraduate"], ["Informally mentored researchers", "#/students/mentees"], ["Photo gallery", "#/students/moments"], ["Committee service", "#/students/committees"], null, ["Student Success Wall", "#/students/success"], ["Summer research programs", "#/students/programs"], ["Join the group", "#/opportunities"]] },
     { label: "Teaching", match: "teaching", items: [["Philosophy & evaluations", "#/teaching"], ["Teaching practices", "#/teaching/practices"], ["Courses taught", "#/teaching/courses"], ["Mentoring & new courses", "#/teaching/mentoring"]] },
     { label: "Computational Lab", html: '<span class="lbl-long">Computational </span>Lab', match: "lab", items: [["All applications", "#/lab"], null].concat(S.applications.map(a => [a.n + ". " + a.title, "#/lab/" + a.id])) },
     { label: "Conferences", match: "conferences", items: [["All conferences", "#/conferences"]].concat([...new Set((S.conferences || []).map(c => c.date.slice(0, 4)))].sort().reverse().map(y => ["Conferences in " + y, "#/conferences/" + y]), [null], (S.conferences || []).slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6).map(c => [c.short, "#/conferences/" + c.id]), [null, ["All talks (from the CV)", "#/conferences/talks"]]) },
@@ -322,7 +322,7 @@
 
   /* ------------------------------- HOME ------------------------------ */
   App.route("home", () => {
-    const sumry = byId(S.projects, "yale-sumry-2027"), siam = byId(S.projects, "siam-simons-2027");
+    const siam = byId(S.projects, "siam-simons-2027");
     const recent = S.publications.slice().sort((a, b) => b.year - a.year || a.cvNo - b.cvNo).slice(0, 5);
     const upcoming = S.news.filter(App.isUpcoming).sort((a, b) => App.parseDate(a.date) - App.parseDate(b.date));
     const past = S.news.filter(n => !App.isUpcoming(n)).sort((a, b) => App.parseDate(b.date) - App.parseDate(a.date));
@@ -365,31 +365,6 @@
       </div>
     </section>
 
-    <section class="section tight" aria-labelledby="sumry-h">
-      <div class="container">
-        <div class="spotlight reveal">
-          <div>
-            <p class="eyebrow">Upcoming · ${esc(sumry.dates)}</p>
-            <h2 id="sumry-h">Yale University SUMRY 2027</h2>
-            <h3 style="font-size:1.15rem;font-weight:500">${esc(sumry.title)}</h3>
-            <p>${esc(sumry.program)}. Mentors: Professor Olaniyi S. Iyiola and Amara Eze.</p>
-            <div class="btn-row">
-              <a class="btn accent" href="#/projects/yale-sumry-2027/overview">Project Overview</a>
-              <a class="btn ghost" href="#/projects/yale-sumry-2027/background">Mathematical Background</a>
-              <a class="btn ghost" href="#/lab/rational-approximation">Interactive Demonstration</a>
-              <a class="btn ghost" href="#/projects/yale-sumry-2027/mentors">Research Mentors</a>
-              ${ext(sumry.official, ICON.ext + " Official Yale SUMRY Website", "btn ghost")}
-              ${ext(sumry.official, "Application Information", "btn ghost")}
-            </div>
-          </div>
-          <div class="math-art" aria-label="Mittag-Leffler function and its real-pole approximant">
-            \\[E_{\\alpha,\\beta}(z)=\\sum_{k=0}^{\\infty}\\frac{z^k}{\\Gamma(\\alpha k+\\beta)}\\]
-            \\[R_{\\alpha,\\beta}(z)=\\frac{1}{\\Gamma(\\beta)}\\Big(1-\\tfrac{\\Gamma(\\beta)}{\\Gamma(\\alpha+\\beta)}z\\Big)^{-1}\\]
-            <p class="small" style="margin:0;opacity:.85">Higher-order analogues, their poles and stability are the subject of the project.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     ${siam ? `<section class="section tight" aria-labelledby="siam-h" style="padding-top:0">
       <div class="container">
@@ -588,7 +563,7 @@
       <div class="grid c3">${S.agenda.map((a, i) => `<article class="card reveal"><span class="proposed-tag">Proposed</span><p class="num" style="margin-top:.5rem">${i + 1}</p><h2 style="font-size:1.3rem">${esc(a.title)}</h2><p class="small">${esc(a.text)}</p>${a.tex ? `<div class="eq-card" style="margin:.5rem 0">\\[${a.tex}\\]<p class="note">${a.texNote}</p></div>` : ""}<a class="btn ghost sm" href="${a.link}">Related direction ${ICON.arrow}</a></article>`).join("")}</div>
       <h2 style="margin-top:3rem">Implementation and milestones</h2>
       <div class="table-wrap"><table class="data"><thead><tr><th>Period</th><th>Research targets</th></tr></thead><tbody>${S.agendaMilestones.map(m => `<tr><td><strong>${esc(m[0])}</strong></td><td>${esc(m[1])}</td></tr>`).join("")}</tbody></table></div>
-      <p class="note-box">Milestones are research targets rather than guaranteed outcomes. The scheduled 2027 Yale SUMRY fellowship on higher-order approximations of special functions provides accessible undergraduate subproblems within direction 1.</p>
+      <p class="note-box">Milestones are research targets rather than guaranteed outcomes.</p>
     </div></section>`;
     return { title: "Research Agenda 2027–2032", html };
   }
@@ -613,7 +588,7 @@
       ${App.tabsHTML(tid, tabs, tab)}
       ${App.panel(tid, "overview", tab, `<div class="two-col"><div><p class="lead">${esc(p.summary)}</p>${p.objectives ? `<h3>Research objectives</h3><ul class="ticks">${p.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}${p.methodology ? `<h3>Methodology</h3><p>${esc(p.methodology)}</p>` : ""}${p.caution ? `<p class="note-box">${esc(p.caution)}</p>` : ""}${(p.gallery || []).length ? `<h3>Photos</h3>${App.galleryHTML(p.gallery, "proj-" + p.id)}` : ""}</div>
         <aside class="card"><h3>At a glance</h3><dl class="kv"><dt>Program</dt><dd>${esc(p.program)}</dd><dt>Dates</dt><dd>${esc(p.dates)}</dd><dt>Role</dt><dd>${esc(p.role)}</dd>${p.direction ? `<dt>Direction</dt><dd><a href="#/research/${p.direction}">${esc((byId(S.directions, p.direction) || {}).title || "")}</a></dd>` : ""}</dl>
-        ${p.official ? `<div class="btn-row" style="margin-top:1rem">${ext(p.official, ICON.ext + " " + (p.officialLabel || "Official Yale SUMRY Website"), "btn sm")}${ext(p.applyUrl || p.official, "Application Information", "btn ghost sm")}</div>${p.applicationNote ? `<p class="small muted" style="margin-top:.8rem">${esc(p.applicationNote)}</p>` : ""}` : ""}</aside></div>`)}
+        ${p.official ? `<div class="btn-row" style="margin-top:1rem">${ext(p.official, ICON.ext + " " + (p.officialLabel || "Official program website"), "btn sm")}${ext(p.applyUrl || p.official, "Application Information", "btn ghost sm")}</div>${p.applicationNote ? `<p class="small muted" style="margin-top:.8rem">${esc(p.applicationNote)}</p>` : ""}` : ""}</aside></div>`)}
       ${p.background ? App.panel(tid, "background", tab, `<div style="max-width:78ch">${p.background.map(b => `<p>${b}</p>`).join("")}</div>${apps.length ? `<a class="btn" href="#/lab/${apps[0].id}">${ICON.play} Interactive Demonstration</a>` : ""}`) : ""}
       ${p.mentors || p.team ? App.panel(tid, "mentors", tab, p.mentors ? `<div class="grid c2">${p.mentors.map(m => { const s = m.student ? byId(S.students, m.student) : null; return `<article class="card student-card">${s ? App.avatar(s) : `<span class="avatar"><img src="${esc(P.photo)}" alt="" loading="lazy"></span>`}<div><h3>${s ? `<a href="#/students/${s.id}">${esc(m.name)}</a>` : `<a href="#/about">${esc(m.name)}</a>`}</h3><p class="meta">${esc(m.note)}</p></div></article>`; }).join("")}</div>` : `<ul class="ticks">${p.team.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`) : ""}
       ${p.contributions ? App.panel(tid, "students", tab, `<div class="grid c2">${p.contributions.map(([sid, what]) => { const s = byId(S.students, sid); return s && s.public !== false ? `<article class="card link-card student-card">${App.avatar(s)}<div><h3><a class="stretch" href="#/students/${s.id}">${esc(s.name)}</a></h3><p class="meta">${esc(s.university)}</p><p class="small" style="margin:0">Application: <strong>${esc(what)}</strong></p></div></article>` : ""; }).join("")}</div><p class="small muted">Contributions as documented in the CV. Posters, reports and code will be linked here when supplied and approved.</p>`) : ""}

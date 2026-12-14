@@ -211,19 +211,19 @@
   /* ============================ STUDENTS ============================ */
   App.studentCard = function (s) {
     const m = s.mentorship || [];
-    const co = m.some(x => x.type === "co-supervised");
+    const co = m.some(x => x.type === "co-supervised"), inf = m.some(x => x.type === "informal");
     return `<article class="card link-card student-card reveal">${App.avatar(s)}<div style="min-width:0">
       <h3><a class="stretch" href="#/students/${s.id}">${esc(s.name)}</a></h3>
       <p class="meta" style="margin:0">${esc(s.level)}${s.cohort ? " · " + esc(s.cohort) : ""}</p>
       <p class="small muted" style="margin:.1rem 0 0">${esc(s.university)}</p>
       <p class="topic">${esc(s.topic)}</p>
-      <div class="chips"><span class="chip gray">${esc(dirLabel[s.direction] || "")}</span>${co ? `<span class="chip">Co-supervised</span>` : ""}${(s.apps || []).some(a => a.status === "available") ? `<span class="chip navy">Application</span>` : ""}</div>
+      <div class="chips"><span class="chip gray">${esc(dirLabel[s.direction] || "")}</span>${co ? `<span class="chip">Co-supervised</span>` : ""}${inf ? `<span class="chip">Advised informally</span>` : ""}${(s.apps || []).some(a => a.status === "available") ? `<span class="chip navy">Application</span>` : ""}</div>
     </div></article>`;
   };
   const reviewNotice = () => S.studentsReviewNotice ? `<div class="note-box"><strong>Draft for review.</strong> Student profiles are prepared from the CV and appear publicly only after each student has reviewed them and given permission. Photographs are shown only with consent; initials are used otherwise.</div>` : "";
 
-  const groupRoute = { current: "phd-current", alumni: "phd-alumni", masters: "masters", undergraduate: "undergrad" };
-  App.studentSubs = () => [["", "Overview"], ["current", "Current doctoral"], ["alumni", "Doctoral alumni"], ["masters", "Master's"], ["undergraduate", "Undergraduate"], ["moments", "Photo gallery"], ["committees", "Committee service"], ["success", "Success Wall"], ["programs", "Summer programs"]];
+  const groupRoute = { current: "phd-current", alumni: "phd-alumni", masters: "masters", undergraduate: "undergrad", mentees: "mentees" };
+  App.studentSubs = () => [["", "Overview"], ["current", "Current doctoral"], ["alumni", "Doctoral alumni"], ["masters", "Master's"], ["undergraduate", "Undergraduate"], ["mentees", "Informal mentees"], ["moments", "Photo gallery"], ["committees", "Committee service"], ["success", "Success Wall"], ["programs", "Summer programs"]];
   const stuNav = k => App.subnav("students", App.studentSubs(), k, "Research group pages");
   function groupCards(L, gr) {
     if (gr === "undergrad") { const cohorts = [...new Set(L.map(s => s.cohort))]; return cohorts.map(c => `<h2 style="font-size:1.2rem;margin:1.4rem 0 .7rem">${esc(c)}</h2><div class="grid c3">${L.filter(s => s.cohort === c).map(App.studentCard).join("")}</div>`).join(""); }
@@ -242,12 +242,12 @@
     const head = (label, lead) => App.pageHead(label === "Overview" ? "Research Group &amp; Students" : esc(label), lead, label === "Overview" ? [["Students"]] : [["Students", "#/students"], [label]], P.groupName);
     if (sub && groupRoute[sub]) {
       const gr = groupRoute[sub], G = all.filter(s => s.group === gr);
-      const html = head(S.studentGroups[gr], `${G.length} ${G.length === 1 ? "student" : "students"} mentored in the ${esc(P.groupName)}.`) + stuNav(sub) + `
+      const html = head(S.studentGroups[gr], gr === "mentees" ? "Doctoral researchers at the University of Louisiana at Lafayette, officially supervised by Prof. Bruce Wade, whom Prof. Iyiola advised informally from a distance. They are not his own doctoral students." : `${G.length} ${G.length === 1 ? "student" : "students"} mentored in the ${esc(P.groupName)}.`) + stuNav(sub) + `
       <section class="section tight"><div class="container">
         <form class="filters" id="stu-filters" onsubmit="return false" aria-label="Filter students">
           <div class="wide"><label for="s-q">Search name, topic or interest</label><input type="search" id="s-q" placeholder="e.g. exponential integrators, image recovery"></div>
           <div><label for="s-dir">Research direction</label><select id="s-dir"><option value="">All directions</option>${Object.keys(dirLabel).map(k => `<option value="${k}">${esc(dirLabel[k])}</option>`).join("")}</select></div>
-          <div><label for="s-type">Supervision</label><select id="s-type"><option value="">All</option><option value="direct">Primary supervision</option><option value="co-supervised">Co-supervision</option></select></div>
+          <div><label for="s-type">Supervision</label><select id="s-type"><option value="">All</option><option value="direct">Primary supervision</option><option value="co-supervised">Co-supervision</option><option value="informal">Informal advising</option></select></div>
         </form>
         <p class="result-bar" id="stu-count" aria-live="polite"></p>
         <div id="stu-groups"></div>
@@ -274,7 +274,7 @@
     }
     if (sub) { const s = byId(S.students, sub); if (!s || s.public === false) return App.routes.notfound(); return studentProfile(s, rest[1] || "overview"); }
     const moments = momentsList(all); App.galleries.moments = moments.slice(0, 8);
-    const gl = { "phd-current": "current", "phd-alumni": "alumni", masters: "masters", undergrad: "undergraduate" };
+    const gl = { "phd-current": "current", "phd-alumni": "alumni", masters: "masters", undergrad: "undergraduate", mentees: "mentees" };
     const html = head("Overview", `Doctoral, master's and undergraduate researchers mentored in the ${esc(P.groupName)}, working across numerical analysis, optimization and scientific machine learning.`) + stuNav("") + `
     <section class="section tight"><div class="container">
       ${reviewNotice()}
@@ -350,13 +350,13 @@
     const tabs = [["overview", "Overview"], ["projects", "Research Projects"], ["publications", "Publications"], ["applications", "Computational Applications"], ["reports", "Research Reports"], ["presentations", "Conference Presentations"], ["awards", "Awards and Achievements"], ["gallery", "Photo Gallery"]].filter(t => t[0] === "overview" || has[t[0]]);
     if (!tabs.some(t => t[0] === tab)) tab = "overview";
     const P2 = (k, h) => has[k] ? App.panel(id, k, tab, h) : "";
-    const html = App.pageHead(esc(s.name), esc(s.status), [["Students", "#/students"], [S.studentGroups[s.group], "#/students/" + ({ "phd-current": "current", "phd-alumni": "alumni", masters: "masters", undergrad: "undergraduate" })[s.group]], [s.name]], S.studentGroups[s.group]) + `
+    const html = App.pageHead(esc(s.name), esc(s.status), [["Students", "#/students"], [S.studentGroups[s.group], "#/students/" + ({ "phd-current": "current", "phd-alumni": "alumni", masters: "masters", undergrad: "undergraduate", mentees: "mentees" })[s.group]], [s.name]], S.studentGroups[s.group]) + `
     <section class="section tight"><div class="container">
       ${reviewNotice()}
       <div class="profile-head card" style="margin-bottom:1.5rem">${App.avatar(s, true)}<div style="flex:1;min-width:240px">
         <p class="meta" style="margin:0">${esc(s.level)}</p><p style="margin:.2rem 0">${esc(s.university)}</p>
         <div class="chips"><a class="chip gray" href="#/research/${dirRoute[s.direction]}">${esc(dirLabel[s.direction] || "")}</a>${s.cohort ? `<span class="chip gray">${esc(s.cohort)}</span>` : ""}</div>${s.website ? `<div class="btn-row" style="margin-top:.6rem">${ext(s.website, ICON.ext + " Personal website", "btn ghost sm")}</div>` : ""}</div>
-        <dl class="kv" style="flex:1;min-width:260px">${s.mentorship.map(m => `<dt>${esc(m.level)}</dt><dd>${m.type === "co-supervised" ? "Co-supervised" + (m.with ? " with " + esc(m.with) : "") : "Supervised by Prof. Iyiola"} · ${esc(m.period)} · ${esc(m.institution)}</dd>`).join("")}</dl>
+        <dl class="kv" style="flex:1;min-width:260px">${s.mentorship.map(m => `<dt>${esc(m.level)}</dt><dd>${m.type === "informal" ? "Advised informally from a distance by Prof. Iyiola; officially supervised by " + esc(m.with || "another advisor") : m.type === "co-supervised" ? "Co-supervised" + (m.with ? " with " + esc(m.with) : "") : "Supervised by Prof. Iyiola"} · ${esc(m.period)} · ${esc(m.institution)}</dd>`).join("")}</dl>
       </div>
       <div data-tabs>
       ${App.tabsHTML(id, tabs, tab)}
@@ -370,7 +370,7 @@
       ${P2("awards", (awards.length ? awards.length ? `<div class="grid c2">${awards.map(a => `<article class="card"><div class="card-top"><span class="trophy" aria-hidden="true">★</span><span class="meta">${esc(a.date)}</span></div><h3 style="font-size:1.05rem;margin-top:.5rem">${esc(a.title)}</h3><p class="small muted" style="margin:0">${esc(a.event)}</p>${a.image ? `<img class="news-img" src="${esc(a.image)}" alt="${esc(a.imageAlt || a.title)}" loading="lazy">` : ""}</article>`).join("")}</div>` : `<div class="status-box">No awards are recorded yet.</div>` : "") + stuExtraAwards(s))}
       ${(s.gallery || []).length ? App.panel(id, "gallery", tab, `<p class="small muted">Select a photo to enlarge it. Use the arrow keys to browse.</p>` + App.galleryHTML(s.gallery, "stu-" + s.id)) : ""}
       </div>
-      <p style="margin-top:2rem"><a href="#/students/${({ "phd-current": "current", "phd-alumni": "alumni", masters: "masters", undergrad: "undergraduate" })[s.group]}">← ${esc(S.studentGroups[s.group])}</a></p>
+      <p style="margin-top:2rem"><a href="#/students/${({ "phd-current": "current", "phd-alumni": "alumni", masters: "masters", undergrad: "undergraduate", mentees: "mentees" })[s.group]}">← ${esc(S.studentGroups[s.group])}</a></p>
     </div></section>`;
     return { title: s.name, html, description: s.name + ", " + s.level + ", " + P.groupName + ": " + s.topic,
       after: root => { const box = $("[data-tabs]", root); App.tabs(box, k => { const h = "#/students/" + s.id + "/" + k; if (location.hash !== h) history.replaceState(null, "", h); }); } };
@@ -401,14 +401,14 @@
   }
 
   function programsPage() {
-    const ids = ["siam-simons-2027", "yale-sumry-2027", "ceamls-2026", "ceamls-2025", "google-ari-2024"];
+    const ids = ["siam-simons-2027", "ceamls-2026", "ceamls-2025", "google-ari-2024"];
     const progs = ids.map(id => byId(S.projects, id)).filter(Boolean);
     const ug = visibleStudents().filter(s => s.group === "undergrad");
     const cohorts = [...new Set(ug.map(s => s.cohort))];
     const html = App.pageHead("Summer Research Programs", "Undergraduate research programs in which Professor Iyiola serves or has served as a faculty mentor.", [["Students", "#/students"], ["Summer programs"]], "Undergraduate research") + stuNav("programs") + `
     <section class="section tight"><div class="container">
       <div class="grid c2">${progs.map(App.projectCard).join("")}</div>
-      <div class="note-box">Each program has its own eligibility rules and application process, run by the host institution. For Yale SUMRY 2027, see the ${ext(P.links.sumry, "official Yale SUMRY website")}; for the SIAM-Simons program, see ${ext("https://www.siam.org/programs-initiatives/programs/siam-simons-undergraduate-summer-research-program/", "SIAM\u2019s program page")}. This site does not accept applications.</div>
+      <div class="note-box">Each program has its own eligibility rules and application process, run by the host institution. For the SIAM-Simons program, see ${ext("https://www.siam.org/programs-initiatives/programs/siam-simons-undergraduate-summer-research-program/", "SIAM\u2019s program page")}. This site does not accept applications.</div>
       ${cohorts.map(c => `<h2 style="font-size:1.4rem;margin-top:2rem">${esc(c)}</h2><div class="grid c3">${ug.filter(s => s.cohort === c).map(App.studentCard).join("")}</div>`).join("")}
     </div></section>`;
     return { title: "Summer Research Programs", html };
@@ -582,7 +582,7 @@
 
   /* ========================== OPPORTUNITIES ========================= */
   App.route("opportunities", () => {
-    const sumry = byId(S.projects, "yale-sumry-2027"), siam = byId(S.projects, "siam-simons-2027");
+    const siam = byId(S.projects, "siam-simons-2027");
     const html = App.pageHead("Join My Research Group", `Opportunities to do research with the ${esc(P.groupName)} and the ${esc(P.labName)}.`, [["Students", "#/students"], ["Join the group"]], "Opportunities") + `
     <section class="section"><div class="container two-col">
       <div>
@@ -597,9 +597,6 @@
         <h2 style="font-size:1.4rem;margin-top:2rem">SIAM-Simons Undergraduate Summer Research Program 2027</h2>
         <p>From ${esc(siam.dates)} I will mentor the Morgan State University site of the SIAM-Simons Undergraduate Summer Research Program, on the project “${esc(siam.title)}”. Applications are handled entirely by SIAM. ${esc(siam.applicationNote || "")}</p>
         <div class="btn-row">${ext(siam.applyUrl, ICON.ext + " SIAM-Simons program and application", "btn accent")}<a class="btn ghost" href="#/projects/siam-simons-2027">Project details</a></div>
-        <h2 style="font-size:1.4rem;margin-top:2rem">Yale SUMRY 2027</h2>
-        <p>In summer 2027 I will mentor the project “${esc(sumry.title)}” with Amara Eze in Yale's Summer Undergraduate Math Research at Yale (SUMRY) program (${esc(sumry.dates)}). Applications are handled entirely by Yale. ${esc(sumry.applicationNote || "")}</p>
-        <div class="btn-row">${ext(P.links.sumry, ICON.ext + " Official Yale SUMRY 2027 page", "btn accent")}<a class="btn ghost" href="#/projects/yale-sumry-2027">Project details</a></div>
         <h2 style="font-size:1.4rem;margin-top:2rem">How to inquire</h2>
         <ol class="ticks"><li>Explore the <a href="#/research">research directions</a>, recent <a href="#/publications">publications</a> and the <a href="#/lab">computational lab</a>.</li><li>Email me with a short note on your background, the direction that interests you and why, and your CV.</li><li>Please do not send transcripts, recommendation letters or other confidential documents by email unless I ask for them.</li></ol>
         <div class="btn-row"><a class="btn" href="${mailto("Prospective research student inquiry")}">${ICON.mail} Email a research inquiry</a><a class="btn ghost" href="${mailto("Research collaboration inquiry")}">Propose a collaboration</a></div>
@@ -607,7 +604,7 @@
       </div>
       <aside class="card sticky-side"><h3>What students gain</h3><ul class="ticks small"><li>Training in proofs, algorithm design and reproducible computation</li><li>Opportunities to coauthor papers and present at national meetings</li><li>Mentoring on scholarly communication and research integrity</li><li>Experience building interactive computational tools</li></ul>
         <p class="small">Students in the group have presented at NAM MATHFest, CAARMS, the ICM 2026 Satellite Conference and Morgan's Spring into Research Week. See the <a href="#/students/success">Student Success Wall</a>.</p>
-        <h3 style="margin-top:1rem">Useful links</h3><ul class="clean small"><li>${ext("https://grad.morgan.edu/program/industrial-and-computational-mathematics", "Ph.D. in Industrial & Computational Mathematics")}</li><li>${ext("https://morgan.edu/mathematics", "Department of Mathematics, Morgan State")}</li><li>${ext(P.links.sumry, "Yale SUMRY 2027")}</li></ul></aside>
+        <h3 style="margin-top:1rem">Useful links</h3><ul class="clean small"><li>${ext("https://grad.morgan.edu/program/industrial-and-computational-mathematics", "Ph.D. in Industrial & Computational Mathematics")}</li><li>${ext("https://morgan.edu/mathematics", "Department of Mathematics, Morgan State")}</li></ul></aside>
     </div></section>`;
     return { title: "Join My Research Group", html, description: "Research opportunities in the Iyiola Research Group: doctoral, master's and undergraduate research in computational mathematics at Morgan State University." };
   });

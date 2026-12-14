@@ -57,7 +57,7 @@ SITE.directions = [
     ],
     methods: ["Exponential time differencing with real-distinct-pole (RDP) rational approximations", "Strang splitting exponential integrators", "Crank–Nicolson-type schemes on time-graded meshes", "Finite element spatial discretization on irregular domains (ETD-RDP-FEM)", "Stability (A-, L-acceptability) and convergence analysis", "Inverse source problems for anomalous diffusion"],
     pubs: ["p074", "p072", "p075", "p008", "p011", "p016", "p024", "p085", "p049"],
-    projects: ["yale-sumry-2027", "icerm-ark"],
+    projects: ["icerm-ark"],
     apps: ["mittag-leffler", "rational-approximation", "fractional-models", "reaction-diffusion"],
     future: "Rational approximations of exponential and Mittag-Leffler functions with controlled pole location and conditioning; extension of scalar bounds to operator functions via resolvent and numerical-range estimates; adaptive, variable-step integrators with error bounds that separate spatial, temporal and matrix-function errors."
   },
@@ -179,24 +179,6 @@ SITE.agendaMilestones = [
    Each project has a stable URL: #/projects/<id>  (sub-views: /overview, /background, /mentors)
    ------------------------------------------------------------------- */
 SITE.projects = [
-  {
-    id: "yale-sumry-2027", featured: true, upcoming: true,
-    title: "Higher-Order Rational Approximations of Special Functions: Theory, Computation, and Applications",
-    program: "SUMRY: Summer Undergraduate Math Research at Yale (NSF REU)",
-    dates: "June 7 – July 30, 2027", where: "Yale University, New Haven, CT",
-    role: "Faculty Research Fellow and mentor",
-    mentors: [{ name: "Professor Olaniyi S. Iyiola", note: "Morgan State University" }, { name: "Amara Eze", note: "Ph.D. student, Morgan State University", student: "amara-eze" }],
-    summary: "An undergraduate research project on the construction and analysis of higher-order rational approximations of special functions that appear throughout fractional calculus, probability and scientific computing.",
-    objectives: ["Construct higher-order rational approximations of Mittag-Leffler, Wright and Miller–Ross functions", "Error and convergence analysis of the approximants", "Pole structure and stability (A- and L-acceptability)", "Numerical integration of memory-dependent (fractional) equations", "Approximation of inverse functions", "Applications to probability distributions (e.g., Mittag-Leffler-type distributions)"],
-    background: [
-      "The Mittag-Leffler function \\(E_{\\alpha,\\beta}(z)=\\sum_{k\\ge0} z^k/\\Gamma(\\alpha k+\\beta)\\) plays for fractional differential equations the role the exponential plays for ordinary ones; the Wright function \\(W_{\\lambda,\\mu}(z)=\\sum_{k\\ge0} z^k/(k!\\,\\Gamma(\\lambda k+\\mu))\\) arises in fractional diffusion and probability; the Miller–Ross function \\(E_t(\\nu,a)=t^{\\nu}\\sum_{k\\ge0}(at)^k/\\Gamma(\\nu+k+1)=t^{\\nu}E_{1,\\nu+1}(at)\\) appears in fractional integration of exponentials.",
-      "Rational approximations with real, distinct poles replace expensive function evaluations, and for matrix arguments, dense matrix functions, by sums of shifted linear solves. A first-order real-pole approximant \\(R_{\\sigma,\\gamma}\\) was introduced in Wickramasinghe & Iyiola (2026); the project studies higher-order analogues, the location of their poles, and the stability of the resulting time-stepping schemes.",
-      "Projects are designed around attainable intermediate objectives: establishing scalar approximation properties, reproducing benchmark computations, and investigating conjectures before attempting more general results."
-    ],
-    official: "https://sumry.yale.edu/sumry-2027",
-    applicationNote: "Application details, eligibility and deadlines are set by Yale SUMRY. When this page was prepared (December 2026), the official SUMRY 2027 page stated that applications would open soon, listed an application deadline of February 15, 2027, and listed project groups and mentors as “tba”. Please rely on the official page for current information.",
-    apps: ["rational-approximation", "mittag-leffler"], pubs: ["p008", "p074"], students: ["amara-eze"], direction: "numerical-analysis"
-  },
   {
     id: "siam-simons-2027", featured: true, upcoming: true,
     title: "Exploring Advanced Variational and Optimization Methods for Optimal Control, Image Reconstruction, and Extreme Learning Machines",

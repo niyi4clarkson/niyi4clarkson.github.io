@@ -8,7 +8,7 @@
               after the student gives permission (set photoConsent: true).
    One canonical profile per person; list every level under "mentorship".
    mentorship[].type: "direct" | "co-supervised" | "committee"
-   group: "phd-current" | "phd-alumni" | "masters" | "undergrad"
+   group: "phd-current" | "phd-alumni" | "masters" | "undergrad" | "mentees" (advised informally; officially another supervisor's students)
    Add an application:   apps: [{ title, status:"available"|"coming-soon",
        demo:"apps/<folder>/index.html", source:"https://github.com/...",
        docs:"...", report:"assets/documents/..." }]
@@ -24,8 +24,8 @@ SITE.students = [
     interests: ["Nonlocal dynamical systems", "Variational inequalities", "Monotone inclusions", "Image recovery", "Machine learning for medical diagnosis"],
     direction: "optimization",
     methods: "Fixed-point and projection algorithms, inertial and adaptive step-size schemes, split equilibrium and bilevel variational formulations, and nonlocal-in-time dynamical systems.",
-    projects: ["yale-sumry-2027", "ceamls-2026", "ceamls-2025"],
-    roles: ["Co-mentor, Yale SUMRY 2027 project (with Prof. Iyiola)", "Graduate Mentor, CEAMLS Summer AI Research Institute 2025 and 2026"],
+    projects: ["ceamls-2026", "ceamls-2025"],
+    roles: ["Graduate Mentor, CEAMLS Summer AI Research Institute 2025 and 2026"],
     inPreparation: ["Non Local-In-Time Forward Backward Forward Dynamical Systems for Split Mixed Variational Inequalities: Convergence and Mittag-Leffler Stability"],
     education: [{"degree": "Ph.D., Industrial and Computational Mathematics (in progress)", "school": "Morgan State University", "years": "2023 – 2028 (expected)", "note": "Dissertation: Nonlocal Dynamical Systems-Informed Algorithms for Nonlinear Optimization with Applications. Advisor: Prof. O.S. Iyiola."}, {"degree": "B.Sc., Mathematics (First Class Honors)", "school": "University of Nigeria, Nsukka", "years": "2016 – 2021", "note": "Project: The Number of Subgroups of Groups of Small Orders."}, {"degree": "Nigeria Certificate in Education (NCE), Mathematics Education (Distinction)", "school": "Federal College of Education (Technical), Umunze", "years": "2012 – 2015"}],
     appointments: ["Graduate Research Assistant and Graduate Teaching Assistant, Department of Mathematics, Morgan State University (2023 – present)", "Graduate Teaching Assistant, Thrive Scholars, Amherst College (2023 – 2024)", "Graduate Teaching Assistant, Department of Mathematics, Clarkson University (2022 – 2023)", "Mathematics instructor, Enugu State, Nigeria (2019 – 2022)"],
@@ -359,19 +359,19 @@ SITE.students = [
       { src: "assets/images/students/gallery/madushi-wickramasinghe-thrive25-selfie.jpg", thumb: "assets/images/students/gallery/madushi-wickramasinghe-thrive25-selfie-sm.jpg", caption: "With Prof. Iyiola and colleagues during the Thrive Scholars summer program, Massachusetts (July 2025)", alt: "Group selfie of five people outdoors" }
     ],
     projects: [], apps: [] },
-  { id: "lovelyn-madu", name: "Lovelyn Oge Madu", group: "phd-alumni", public: true, photo: "",
-    level: "Ph.D.", university: "University of Louisiana at Lafayette", status: "Doctoral alumna (co-supervised)",
-    mentorship: [{ level: "Ph.D.", type: "co-supervised", period: "2021 – 2026", institution: "University of Louisiana at Lafayette", with: "Prof. Bruce Wade" }],
+  { id: "lovelyn-madu", name: "Lovelyn Oge Madu", group: "mentees", public: true, photo: "",
+    level: "Ph.D.", university: "University of Louisiana at Lafayette", status: "Ph.D. alumna, University of Louisiana at Lafayette; advised informally by Prof. Iyiola",
+    mentorship: [{ level: "Ph.D.", type: "informal", period: "2021 – 2026", institution: "University of Louisiana at Lafayette", with: "Prof. Bruce Wade" }],
     topic: "Novel Iterative Algorithms for Variational Inequality and Optimization Problems with Applications in Machine Learning",
     interests: ["Split variational inequalities", "Inertial algorithms", "Data classification"], direction: "optimization", projects: [], apps: [] },
-  { id: "saburi-rasheed", name: "Saburi Rasheed", group: "phd-alumni", public: true, photo: "",
-    level: "Ph.D.", university: "University of Louisiana at Lafayette", status: "Doctoral alumnus (co-supervised)",
-    mentorship: [{ level: "Ph.D.", type: "co-supervised", period: "2021 – 2026", institution: "University of Louisiana at Lafayette", with: "Prof. Bruce Wade" }],
+  { id: "saburi-rasheed", name: "Saburi Rasheed", group: "mentees", public: true, photo: "",
+    level: "Ph.D.", university: "University of Louisiana at Lafayette", status: "Ph.D. alumnus, University of Louisiana at Lafayette; advised informally by Prof. Iyiola",
+    mentorship: [{ level: "Ph.D.", type: "informal", period: "2021 – 2026", institution: "University of Louisiana at Lafayette", with: "Prof. Bruce Wade" }],
     topic: "Efficient Time Integrator Method with Applications in Mathematical Biology",
     interests: ["Exponential integrators", "Strang splitting", "Optimal control in epidemiology"], direction: "numerical", projects: [], apps: [] },
-  { id: "yusuf-afolabi", name: "Yusuf Olawale Afolabi", group: "phd-alumni", public: true, photo: "",
-    level: "Ph.D.", university: "University of Louisiana at Lafayette", status: "Doctoral alumnus (co-supervised)",
-    mentorship: [{ level: "Ph.D.", type: "co-supervised", period: "2019 – 2023", institution: "University of Louisiana at Lafayette", with: "Prof. Bruce Wade" }],
+  { id: "yusuf-afolabi", name: "Yusuf Olawale Afolabi", group: "mentees", public: true, photo: "",
+    level: "Ph.D.", university: "University of Louisiana at Lafayette", status: "Ph.D. alumnus, University of Louisiana at Lafayette; advised informally by Prof. Iyiola",
+    mentorship: [{ level: "Ph.D.", type: "informal", period: "2019 – 2023", institution: "University of Louisiana at Lafayette", with: "Prof. Bruce Wade" }],
     topic: "Numerical Methods for Fractional Differential Equations with Applications in Biology, Physics and Engineering",
     interests: ["Fractional reaction-diffusion", "Crank–Nicolson schemes", "Graded meshes"], direction: "numerical", projects: [], apps: [] },
 
@@ -511,7 +511,8 @@ SITE.studentGroups = {
   "phd-current": "Current Doctoral Students",
   "phd-alumni": "Doctoral Alumni",
   "masters": "Master's Students and Alumni",
-  "undergrad": "Undergraduate Research Students"
+  "undergrad": "Undergraduate Research Students",
+  "mentees": "Informally Mentored Doctoral Researchers"
 };
 
 /* Shows a "Draft for review" notice on student pages. Set to false once

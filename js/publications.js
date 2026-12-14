@@ -125,7 +125,7 @@ SITE.publicationsNote = "In the CV, † marks corresponding and/or first/last au
 (function () {
   const extra = {
     p074: { featured: "Rational approximation of Mittag-Leffler functions" },
-    p008: { featured: "Rational approximation of Mittag-Leffler functions", apps: ["mittag-leffler", "rational-approximation"], projects: ["yale-sumry-2027"] },
+    p008: { featured: "Rational approximation of Mittag-Leffler functions", apps: ["mittag-leffler", "rational-approximation"] },
     p072: { featured: "Exponential integrator methods", apps: ["reaction-diffusion"] },
     p011: { featured: "Exponential integrator methods" },
     p022: { featured: "Adaptive variational inequality algorithms" },
