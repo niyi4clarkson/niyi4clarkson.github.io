@@ -314,14 +314,14 @@
     const fromAwards = S.studentAwards.filter(a => a.student === s.id && /presentation|poster|3MT|thesis/i.test(a.title)).map(a => ({ date: a.date, title: a.title, event: a.event }));
     const fromNews = S.news.filter(n => (n.students || []).includes(s.id) && /conference|talk|workshop/.test(n.type)).map(n => ({ date: App.fmtDate(n.date), title: n.title, event: n.text }));
     const list = fromAwards.concat(fromNews.filter(n => !fromAwards.some(a => a.event && n.event && n.event.includes(a.event.split(",")[0])))) ;
-    const extra = (s.presentations || []).map(p => ({ date: p.date, title: p.title, event: p.event, slides: p.slides, poster: p.poster, image: p.image }));
+    const extra = (s.presentations || []).map(p => ({ date: p.date, title: p.title, event: p.event, slides: p.slides, poster: p.poster, image: p.image, abstract: p.abstract }));
     const sig = x => { const t = (x.title + " " + x.event + " " + x.date).toLowerCase(); const k = (t.match(/caarms|mathfest|siam|nsea|icm|three minute|3mt|spring into research/) || [""])[0]; const y = (t.match(/20\d\d/) || [""])[0]; return k && y ? k + y : null; };
     const seenSig = new Set(extra.map(sig).filter(Boolean));
     const all = extra.concat(list.filter(l => { const k = sig(l); if (k && seenSig.has(k)) return false; if (k) seenSig.add(k); return true; }));
     const dv = d => { const t = Date.parse(String(d).replace(/–.*/, "")); return isNaN(t) ? 0 : t; };
     all.sort((x, y) => dv(y.date) - dv(x.date));
     if (!all.length) return `<div class="status-box">Conference presentations and posters will be listed here after review.</div>`;
-    return `<ul class="clean">${all.map(p => `<li class="news-item"><div class="d">${esc(p.date)}</div><div><h3>${esc(p.title)}</h3><p class="small muted" style="margin:0">${esc(p.event)}</p>${p.image ? `<img class="news-img" src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ""}${p.slides || p.poster ? `<div class="btn-row">${p.slides ? `<a class="btn ghost sm" href="${esc(p.slides)}">Slides</a>` : ""}${p.poster ? `<a class="btn ghost sm" href="${esc(p.poster)}">Poster</a>` : ""}</div>` : ""}</div></li>`).join("")}</ul>`;
+    return `<ul class="clean">${all.map(p => `<li class="news-item"><div class="d">${esc(p.date)}</div><div><h3>${esc(p.title)}</h3><p class="small muted" style="margin:0">${esc(p.event)}</p>${p.abstract ? `<details class="small" style="margin-top:.4rem"><summary>Abstract</summary><p style="margin:.4rem 0 0">${esc(p.abstract)}</p></details>` : ""}${p.image ? `<img class="news-img" src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ""}${p.slides || p.poster ? `<div class="btn-row">${p.slides ? `<a class="btn ghost sm" href="${esc(p.slides)}">Slides</a>` : ""}${p.poster ? `<a class="btn ghost sm" href="${esc(p.poster)}">Poster</a>` : ""}</div>` : ""}</div></li>`).join("")}</ul>`;
   }
 
   /* extra profile sections taken from a student's CV (public information only) */
@@ -670,6 +670,7 @@
       (co ? x.coauthors : x.presenters).push(s.id);
       const d = p.event.split(/\.\s+/).slice(1).join(". ");
       if (!co || !x.detail) x.detail = d;
+      if (p.abstract && !x.abstract) x.abstract = p.abstract;
       if (!co || !x.image) x.image = p.image || x.image;
     }));
     (c.talks || []).forEach(t => pres.unshift({ title: t.title, presenters: t.who, coauthors: [], detail: t.detail, topics: t.topics, mine: true }));
@@ -724,7 +725,7 @@
         <h3 style="font-size:1.05rem;margin:.2rem 0 .4rem">${esc(p.title)}</h3>
         ${p.detail && p.detail.split(/[.:;]/).slice(1).join("").trim() ? `<p class="small" style="margin:0 0 .4rem">${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(p.detail.replace(/^[^.:;]*[.:;]\s*/, "")))}</p>` : ""}
         <p class="small" style="margin:0 0 .3rem"><span class="muted">${p.mine ? "Speaker" : "Presented by"}:</span> ${p.presenters.map(who).join(" ")}${p.coauthors.length ? ` <span class="muted">· Co-authors:</span> ${p.coauthors.map(who).join(" ")}` : ""}${(w => w.length ? ` <span class="muted">· With ${esc(w.join(", "))}</span>` : "")(p.mine ? [] : (p.with || "").split(/,\s*|\s+and\s+/).filter(n => n && ![...p.presenters, ...p.coauthors].some(id => c.sname(id) === n || (byId(S.students, id) || {}).name === n.replace("Chidera P.", "Chidera"))))}</p>
-        ${p.topics.length ? `<div class="chips">${p.topics.map(topicChip).join("")}</div>` : ""}</div></article>`).join("");
+        ${p.topics.length ? `<div class="chips">${p.topics.map(topicChip).join("")}</div>` : ""}${p.abstract ? `<details class="small" style="margin-top:.4rem"><summary>Abstract</summary><p style="margin:.4rem 0 0">${esc(p.abstract)}</p></details>` : ""}</div></article>`).join("");
       const html = confHead(esc(c.name), `${esc(c.when)} · ${esc(c.where)}`, [["Conferences", "#/conferences"], [c.short]]) + App.subnav("conferences", confSubs(L), c.year, "Conference pages") + `
       <section class="section tight"><div class="container">
         <div class="note-box conf-facts"><p style="margin:0"><strong>${esc(c.kind)}.</strong> ${esc(c.role)}</p>${c.funding ? `<p class="small muted" style="margin:.4rem 0 0">Support: ${esc(c.funding)}</p>` : ""}${c.project ? `<p style="margin:.5rem 0 0"><a class="btn ghost sm" href="#/projects/${c.project}">Conference project page ${ICON.arrow}</a></p>` : ""}</div>
