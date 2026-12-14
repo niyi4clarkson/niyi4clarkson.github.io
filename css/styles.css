@@ -482,6 +482,8 @@ span.conf-pres-img { cursor: default; }
 @media (max-width: 720px) { .hdr-cta { display: none; } }
 @media (max-width: 900px) { .hdr-cta { padding: .45rem .6rem; } }
 @media (min-width: 721px) and (max-width: 1100px) { .lbl-long { display: none; } }
+@media (min-width: 721px) and (max-width: 1339px) { .lbl-gf { display: none; } }
+@media (min-width: 1340px) { .lbl-long { display: none; } }
 @media (min-width: 721px) and (max-width: 900px) { .nav-list > li > a, .nav-list button.nav-top { padding: .6rem .38rem .55rem; font-size: .7rem; letter-spacing: .02em; gap: .2rem; } .nav-list .caret { width: 9px; height: 9px; } }
 
 /* Home-page banner: four figures from the papers, side by side */

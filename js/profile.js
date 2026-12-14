@@ -203,59 +203,59 @@ SITE.awards = [
 
 /* ---------------------- GRANTS & FELLOWSHIPS ------------------------
    fundingType: pi | copi | fellowship | mentorship | institutional | program
-   amount is shown with fundingNote so collaborative totals are never read as personal awards.
+   No dollar amounts are shown anywhere (user, Dec 14 2026): show the funder (sponsor) instead.
    No totals are computed anywhere on the site.
    Pending and unfunded proposals are NOT listed.
    category: "funded" | "fellowship" | "institutional" | "leadership"
    ------------------------------------------------------------------ */
 SITE.grants = [
   { category: "fellowship", years: "Summer 2027", title: "Exploring Advanced Variational and Optimization Methods for Optimal Control, Image Reconstruction, and Extreme Learning Machines", sponsor: "SIAM-Simons Undergraduate Summer Research Program (Simons Foundation), Morgan State University site", role: "Site faculty mentor", project: "siam-simons-2027", status: "Scheduled" },
-  { category: "funded", years: "Summer 2026", title: "Optimization Driven Machine Learning Framework for Predicting Respiratory Health Risks Using Urban Environmental Data: Baltimore as a Case Study", sponsor: "Center for Equitable AI & Machine Learning Systems (CEAMLS), 2026 Summer AI Research Institute", role: "Faculty Mentor", project: "ceamls-2026", amount: "$68,849.94", fundingType: "mentorship", fundingNote: "Program funding for the mentored CEAMLS SAIRI project (student research experience); not a personal award." },
-  { category: "leadership", years: "June 2026", title: "Industrial and Computational Mathematics: Interdisciplinary Approaches to Numerical Analysis and Scientific Computing (ICM@ICM)", sponsor: "Satellite Conference of the International Congress of Mathematicians, Morgan State University", role: "Committee Chair", project: "icm-satellite-2026", amount: "$50,000.00", fundingType: "institutional", fundingNote: "Conference funding administered for the ICM satellite conference; role: Committee Chair." },
+  { category: "funded", years: "Summer 2026", title: "Optimization Driven Machine Learning Framework for Predicting Respiratory Health Risks Using Urban Environmental Data: Baltimore as a Case Study", sponsor: "Center for Equitable AI & Machine Learning Systems (CEAMLS), 2026 Summer AI Research Institute", role: "Faculty Mentor", project: "ceamls-2026", fundingType: "mentorship", fundingNote: "Program funding for the mentored CEAMLS SAIRI project (student research experience); not a personal award." },
+  { category: "leadership", years: "June 2026", title: "Industrial and Computational Mathematics: Interdisciplinary Approaches to Numerical Analysis and Scientific Computing (ICM@ICM)", sponsor: "Satellite Conference of the International Congress of Mathematicians, Morgan State University", role: "Committee Chair", project: "icm-satellite-2026", fundingType: "institutional", fundingNote: "Conference funding administered for the ICM satellite conference; role: Committee Chair." },
   { category: "fellowship", years: "2026 – 2027", title: "Data and AI Intensive Research with Rigor and Reproducibility (DaIR3) Program", sponsor: "Michigan Institute for Data and AI in Society (MIDAS)", role: "Fellow" },
-  { category: "institutional", years: "2025 – 2026", title: "Improving Machine Learning Algorithms for Nonlinear Optimization Problems in Community-Focused Applications through Innovative Iterative Methods", sponsor: "Transform Morgan Research Grant, Morgan State University", role: "Principal Investigator", project: "transform-morgan", amount: "$10,000.00", fundingType: "pi", fundingNote: "Internal research grant; Principal Investigator." },
-  { category: "funded", years: "Summer 2025", title: "Developing Cutting-Edge Algorithmic Approaches to Refine Machine Learning Systems for Complex Nonlinear Optimization in Biomedical Research", sponsor: "CEAMLS 2025 Summer AI Research Institute", role: "Faculty Mentor", project: "ceamls-2025", amount: "$68,151.67", fundingType: "mentorship", fundingNote: "Program funding for the mentored CEAMLS SAIRI project; not a personal award." },
-  { category: "funded", years: "Summer 2024", title: "Explainable machine learning models for maternal mortality condition among minority groups", sponsor: "Google Applied Research Institute (ARI) HBCU Undergraduate Research Internship Program, with the Thurgood Marshall College Fund and UNCF", role: "TMCF Faculty Mentor", project: "google-ari-2024", amount: "$6,000.00", fundingType: "mentorship", fundingNote: "Internship program funding for the mentored project; role: TMCF Faculty Mentor." },
+  { category: "institutional", years: "2025 – 2026", title: "Improving Machine Learning Algorithms for Nonlinear Optimization Problems in Community-Focused Applications through Innovative Iterative Methods", sponsor: "Transform Morgan Research Grant, Morgan State University", role: "Principal Investigator", project: "transform-morgan", fundingType: "pi", fundingNote: "Internal research grant; Principal Investigator." },
+  { category: "funded", years: "Summer 2025", title: "Developing Cutting-Edge Algorithmic Approaches to Refine Machine Learning Systems for Complex Nonlinear Optimization in Biomedical Research", sponsor: "CEAMLS 2025 Summer AI Research Institute", role: "Faculty Mentor", project: "ceamls-2025", fundingType: "mentorship", fundingNote: "Program funding for the mentored CEAMLS SAIRI project; not a personal award." },
+  { category: "funded", years: "Summer 2024", title: "Explainable machine learning models for maternal mortality condition among minority groups", sponsor: "Google Applied Research Institute (ARI) HBCU Undergraduate Research Internship Program, with the Thurgood Marshall College Fund and UNCF", role: "TMCF Faculty Mentor", project: "google-ari-2024", fundingType: "mentorship", fundingNote: "Internship program funding for the mentored project; role: TMCF Faculty Mentor." },
   { category: "fellowship", years: "2024 – 2026", title: "Stability Analysis of Mixed Model Additive Runge–Kutta Methods", sponsor: "ICERM: Empowering a Diverse Computational Mathematics Research Community", role: "Fellow", project: "icerm-ark" },
   { category: "fellowship", years: "2023 – 2024", title: "Predictive Modeling of Neuropathic Sequelae Post-COVID-19: Assessing the Impact of Age, Sex, and Race on Peripheral and Autonomic Neuropathy", sponsor: "NIH AIM-AHEAD AI/ML Training Program, National Center for Advancing Translational Sciences (NCATS)", role: "Fellow", project: "nih-aim-ahead" },
   { category: "fellowship", years: "2023 – 2025", title: "Numerical Solutions of Fractional Partial Differential Equations", sponsor: "MGB-SIAM Early Career Fellowship, Society for Industrial and Applied Mathematics", role: "Fellow" },
-  { category: "leadership", years: "2023 – 2025", title: "COME-IN: Creating Opportunities in Mathematics through Equity and INclusion", sponsor: "NSF DEI Pilot Program: TPSE Math (Transforming Post-Secondary Education in Mathematics)", role: "Consultant", amount: "$9,000.00", fundingType: "institutional", fundingNote: "NSF pilot program funding; role: Consultant." },
-  { category: "institutional", years: "2023 – 2025", title: "Efficient Algorithm for Solving Variational Inequality/Inclusion Problems with Application in Image Restoration", sponsor: "Morgan State University Start-up Research Fund", role: "Principal Investigator", project: "msu-startup", amount: "$29,651.28", fundingType: "pi", fundingNote: "Start-up research fund; Principal Investigator." },
+  { category: "leadership", years: "2023 – 2025", title: "COME-IN: Creating Opportunities in Mathematics through Equity and INclusion", sponsor: "NSF DEI Pilot Program: TPSE Math (Transforming Post-Secondary Education in Mathematics)", role: "Consultant", fundingType: "institutional", fundingNote: "NSF pilot program funding; role: Consultant." },
+  { category: "institutional", years: "2023 – 2025", title: "Efficient Algorithm for Solving Variational Inequality/Inclusion Problems with Application in Image Restoration", sponsor: "Morgan State University Start-up Research Fund", role: "Principal Investigator", project: "msu-startup", fundingType: "pi", fundingNote: "Start-up research fund; Principal Investigator." },
   { category: "fellowship", years: "2022 – 2023", title: "Fractional Calculus and Applications to Finance and Biology", sponsor: "MSRI (SLMath) African Diaspora Joint Mathematics Fellowship (ADJOINT), Berkeley", role: "ADJOINT Fellow" },
-  { category: "institutional", years: "2021 – 2024", title: "Numerical Methods for Nonlocal Partial Differential Models", sponsor: "Clarkson University Start-up Research Fund", role: "Principal Investigator", amount: "$55,000.00", fundingType: "pi", fundingNote: "Start-up research fund; Principal Investigator." },
-  { category: "institutional", years: "2019 – 2020", title: "Analysis and Approximate Solutions of Generalized Chagas Vectors Re-infestation Models", sponsor: "FPDC Internal Annual Grant, California University of Pennsylvania", role: "Principal Investigator", project: "calu-fpdc", amount: "$5,412.00", fundingType: "pi", fundingNote: "Internal grant; Principal Investigator." },
-  { category: "funded", years: "2012 – 2014", title: "Fluid Transport through Porous Media with Application to Enhanced Oil Recovery", sponsor: "National Science, Technology and Innovation Plan (NSTIP), King Abdulaziz City for Science and Technology, at KFUPM", role: "Research Associate", amount: "$459,379.54", fundingType: "institutional", fundingNote: "Total project funding to the KFUPM research team; role: Research Associate. Not a personal award." },
-  { category: "funded", years: "2013 – 2014", title: "Inverse problems for fractional heat equation with Hilfer derivative", sponsor: "SABIC, Division of Mathematics & Statistics, KFUPM", role: "Research Associate", amount: "$20,000.00", fundingType: "institutional", fundingNote: "Total project funding; role: Research Associate." },
-  { category: "funded", years: "2012 – 2013", title: "A Study of Tumor Model with Treatment Profile", sponsor: "SABIC, Division of Mathematics & Statistics, KFUPM", role: "Research Associate", amount: "$20,000.00", fundingType: "institutional", fundingNote: "Total project funding; role: Research Associate." },
+  { category: "institutional", years: "2021 – 2024", title: "Numerical Methods for Nonlocal Partial Differential Models", sponsor: "Clarkson University Start-up Research Fund", role: "Principal Investigator", fundingType: "pi", fundingNote: "Start-up research fund; Principal Investigator." },
+  { category: "institutional", years: "2019 – 2020", title: "Analysis and Approximate Solutions of Generalized Chagas Vectors Re-infestation Models", sponsor: "FPDC Internal Annual Grant, California University of Pennsylvania", role: "Principal Investigator", project: "calu-fpdc", fundingType: "pi", fundingNote: "Internal grant; Principal Investigator." },
+  { category: "funded", years: "2012 – 2014", title: "Fluid Transport through Porous Media with Application to Enhanced Oil Recovery", sponsor: "National Science, Technology and Innovation Plan (NSTIP), King Abdulaziz City for Science and Technology, at KFUPM", role: "Research Associate", fundingType: "institutional", fundingNote: "Total project funding to the KFUPM research team; role: Research Associate. Not a personal award." },
+  { category: "funded", years: "2013 – 2014", title: "Inverse problems for fractional heat equation with Hilfer derivative", sponsor: "SABIC, Division of Mathematics & Statistics, KFUPM", role: "Research Associate", fundingType: "institutional", fundingNote: "Total project funding; role: Research Associate." },
+  { category: "funded", years: "2012 – 2013", title: "A Study of Tumor Model with Treatment Profile", sponsor: "SABIC, Division of Mathematics & Statistics, KFUPM", role: "Research Associate", fundingType: "institutional", fundingNote: "Total project funding; role: Research Associate." },
 ];
 
-/* Conference and travel grants: [date, sponsor, event, amount]. Individual travel support. */
+/* Conference and travel grants: [date, funder, event]. No amounts. Individual travel support. */
 SITE.travelGrants = [
-  ["Jan 2027", "ICERM–NSF", "Advances and Challenges in Computational PDEs, ICERM, Brown University", "$1,996.00"],
-  ["Dec 2026", "ICERM–NSF", "AI-assisted Coding for Mathematical Exploration, ICERM, Brown University", "$1,996.00"],
-  ["Dec 2026", "ICERM–NSF–Rice University", "Blackwell-Tapia Conference, Rice University", "$1,996.00"],
-  ["Sep 2026", "Thurgood Marshall College Fund", "Faculty Research Seminar: Building Research Capacity for R1 Success, Washington DC", "$1,000.00"],
-  ["Sep 2026", "ICERM–NSF", "Extreme and Rare Events: Modeling, Algorithms, and Applications", "$1,246.33"],
-  ["Jul 2026", "American Mathematical Society", "International Congress of Mathematicians (ICM), Philadelphia", "$2,400.00"],
-  ["Jun 2026", "CAARMS", "Conference for African-American Researchers in the Mathematical Sciences, Princeton University", "$1,152.07"],
-  ["May 2026", "ICERM–NSF", "Asynchronous Methods for Numerical Linear Algebra", "$1,996.00"],
-  ["Apr 2026", "ICERM–NSF", "Nonlinear Waves: From Theoretical and Computational Advances to Experimental Observations", "$1,996.00"],
-  ["Apr 2026", "ICERM–NSF", "Simulation-Based Optimization with Applications", "$1,146.00"],
-  ["Feb 2026", "DIoDS", "Driving the Impact of Data Science Conference, Harvey Mudd College", "$1,146.00"],
-  ["Oct 2025", "Thurgood Marshall College Fund", "Faculty Research Seminar, Washington DC", "$1,000.00"],
-  ["Aug 2025", "TPSE Math", "MAA MathFest, Sacramento", "$1,500.00"],
-  ["Aug 2025", "NSF", "Joint SIAM/CAIMS Annual Meetings (AN25), Montréal", "$1,215.00"],
-  ["May 2025", "NSF Leadership-Class Computing Facility", "Broadening Participation for HPC Day, TACC", "$1,052.51"],
-  ["May 2025", "CDS-Exchange", "Computational & Data Science Exchange Symposium, Clark Atlanta University", "$1,109.64"],
-  ["Apr 2025", "IMSI", "Infinite Possibilities Conference, University of Chicago", "$1,949.54"],
-  ["Nov 2024", "Morgan State University", "Invited lectures in Nigeria and Niger", "$5,395.89"],
-  ["Sep 2024", "National Association of Mathematicians", "NAM Undergraduate MATHFest, Prairie View A&M", "$650.00"],
-  ["Jun 2024", "CAARMS", "CAARMS 2024", "$1,370.81"],
-  ["May 2024", "Morgan State University", "SIAM Conference on Applied Linear Algebra (LA24), Sorbonne Université, Paris", "$11,095.00"],
-  ["Apr 2024", "ICERM–NSF", "Numerical PDEs: Analysis, Algorithms, and Data Challenges", "$806.82"],
-  ["Jun 2022", "NSF", "MPS Workshop for Young Investigators", "$860.00"],
-  ["Jan 2022", "ICERM–NSF", "Holistic Design of Time-Dependent PDE Discretizations", "$806.82"],
-  ["Sep 2021", "ICERM–NSF", "Numerics, Modeling, and Experiments in Wave Phenomena", "$1,406.82"],
+  ["Jan 2027", "ICERM–NSF", "Advances and Challenges in Computational PDEs, ICERM, Brown University"],
+  ["Dec 2026", "ICERM–NSF", "AI-assisted Coding for Mathematical Exploration, ICERM, Brown University"],
+  ["Dec 2026", "ICERM–NSF–Rice University", "Blackwell-Tapia Conference, Rice University"],
+  ["Sep 2026", "Thurgood Marshall College Fund", "Faculty Research Seminar: Building Research Capacity for R1 Success, Washington DC"],
+  ["Sep 2026", "ICERM–NSF", "Extreme and Rare Events: Modeling, Algorithms, and Applications"],
+  ["Jul 2026", "American Mathematical Society", "International Congress of Mathematicians (ICM), Philadelphia"],
+  ["Jun 2026", "CAARMS", "Conference for African-American Researchers in the Mathematical Sciences, Princeton University"],
+  ["May 2026", "ICERM–NSF", "Asynchronous Methods for Numerical Linear Algebra"],
+  ["Apr 2026", "ICERM–NSF", "Nonlinear Waves: From Theoretical and Computational Advances to Experimental Observations"],
+  ["Apr 2026", "ICERM–NSF", "Simulation-Based Optimization with Applications"],
+  ["Feb 2026", "DIoDS", "Driving the Impact of Data Science Conference, Harvey Mudd College"],
+  ["Oct 2025", "Thurgood Marshall College Fund", "Faculty Research Seminar, Washington DC"],
+  ["Aug 2025", "TPSE Math", "MAA MathFest, Sacramento"],
+  ["Aug 2025", "NSF", "Joint SIAM/CAIMS Annual Meetings (AN25), Montréal"],
+  ["May 2025", "NSF Leadership-Class Computing Facility", "Broadening Participation for HPC Day, TACC"],
+  ["May 2025", "CDS-Exchange", "Computational & Data Science Exchange Symposium, Clark Atlanta University"],
+  ["Apr 2025", "IMSI", "Infinite Possibilities Conference, University of Chicago"],
+  ["Nov 2024", "Morgan State University", "Invited lectures in Nigeria and Niger"],
+  ["Sep 2024", "National Association of Mathematicians", "NAM Undergraduate MATHFest, Prairie View A&M"],
+  ["Jun 2024", "CAARMS", "CAARMS 2024"],
+  ["May 2024", "Morgan State University", "SIAM Conference on Applied Linear Algebra (LA24), Sorbonne Université, Paris"],
+  ["Apr 2024", "ICERM–NSF", "Numerical PDEs: Analysis, Algorithms, and Data Challenges"],
+  ["Jun 2022", "NSF", "MPS Workshop for Young Investigators"],
+  ["Jan 2022", "ICERM–NSF", "Holistic Design of Time-Dependent PDE Discretizations"],
+  ["Sep 2021", "ICERM–NSF", "Numerics, Modeling, and Experiments in Wave Phenomena"],
   ["2013 – 2019", "SIAM, IMA, SAMSI, MBI, Gene Golub SIAM Summer School, BMS, CMS, Georgia Tech, NSF–MIT–Harvard, ICERM", "Earlier conference, workshop and summer-school travel awards"]
 ];
 

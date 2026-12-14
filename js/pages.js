@@ -504,17 +504,16 @@
   App.route("grants", (rest) => {
     const cats = [["all", "All"], ["funded", "Funded research & mentored programs"], ["fellowship", "Fellowships"], ["institutional", "Internal & start-up grants"], ["leadership", "Leadership & conference funding"], ["travel", "Travel grants"]];
     let tab = rest[0] || "all"; if (!cats.some(c => c[0] === tab)) tab = "all";
-    const card = g => `<article class="card reveal"><div class="card-top"><span class="meta">${esc(g.years)}</span><span class="chip ${g.fundingType === "pi" ? "navy" : "gray"}">${esc(ftLabel[g.fundingType] || "")}</span></div>
+    const card = g => `<article class="card reveal"><div class="card-top"><span class="meta">${esc(g.years)}</span>${ftLabel[g.fundingType] ? `<span class="chip ${g.fundingType === "pi" ? "navy" : "gray"}">${esc(ftLabel[g.fundingType])}</span>` : ""}</div>
       <h3 style="font-size:1.08rem;margin:.5rem 0 .3rem">${g.project ? `<a href="#/projects/${g.project}">${esc(g.title)}</a>` : esc(g.title)}</h3>
-      <p class="small" style="margin:0 0 .4rem">${esc(g.sponsor)}</p>
-      <dl class="kv"><dt>Role</dt><dd>${esc(g.role)}</dd>${g.status ? `<dt>Status</dt><dd>${esc(g.status)}</dd>` : ""}${g.amount ? `<dt>Funding</dt><dd><span class="amount">${esc(g.amount)}</span><br><span class="small muted">${esc(g.fundingNote || "")}</span></dd>` : ""}</dl></article>`;
+      <dl class="kv"><dt>Funder</dt><dd>${esc(g.sponsor)}</dd><dt>Role</dt><dd>${esc(g.role)}</dd>${g.status ? `<dt>Status</dt><dd>${esc(g.status)}</dd>` : ""}</dl></article>`;
     const id = "gr";
-    const html = App.pageHead("Grants & Fellowships", "Awarded research funding, fellowships, mentored research programs and conference support. Roles and funding types are shown for each item.", [["Grants & Fellowships"]], "Research support") + `
+    const html = App.pageHead("Grants & Fellowships", "Awarded research grants, fellowships, mentored research programs and conference support, with the funder and Prof. Iyiola's role for each.", rest[0] && rest[0] !== "all" ? [["Grants & Fellowships", "#/grants"], [(cats.find(c => c[0] === tab) || [])[1]]] : [["Grants & Fellowships"]], "Research support") + `
     <section class="section tight"><div class="container" data-tabs>
-      <div class="note-box"><strong>How to read funding amounts.</strong> Amounts are listed only for awarded, publicly disclosed support. Fellowship amounts are not shown. Each amount is labelled by type: Principal Investigator grants, faculty mentorship program funding (paid to the program, mostly student support), and institutional or collaborative project funding (the total to a team or institution, not a personal award). Because these are different kinds of support, no total is shown. Pending and confidential proposals are not listed.</div>
+      <div class="note-box"><strong>About this list.</strong> Each grant and fellowship shows its funder and Prof. Iyiola\'s role. Dollar amounts are not listed. Pending and confidential proposals are not listed.</div>
       ${App.tabsHTML(id, cats, tab)}
       ${cats.filter(c => c[0] !== "travel").map(([k]) => App.panel(id, k, tab, `<div class="grid c2">${S.grants.filter(g => k === "all" || g.category === k).map(card).join("")}</div>`)).join("")}
-      ${App.panel(id, "travel", tab, `<p class="small muted">Individual conference and workshop travel support.</p><div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Sponsor</th><th scope="col">Event</th><th scope="col">Amount</th></tr></thead><tbody>${S.travelGrants.map(t => `<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td><td class="amount">${esc(t[3] || "")}</td></tr>`).join("")}</tbody></table></div>`)}
+      ${App.panel(id, "travel", tab, `<p class="small muted">Individual conference and workshop travel support.</p><div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Funder</th><th scope="col">Event</th></tr></thead><tbody>${S.travelGrants.map(t => `<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td></tr>`).join("")}</tbody></table></div>`)}
     </div></section>`;
     return { title: "Grants & Fellowships", html, description: "Research grants, fellowships and mentored research programs of Professor Olaniyi S. Iyiola.",
       after: root => { const box = $("[data-tabs]", root); App.tabs(box, k => { const h = "#/grants/" + k; if (location.hash !== h) history.replaceState(null, "", h); $$(".reveal", box).forEach(e => e.classList.add("in")); }); } };
@@ -530,7 +529,7 @@
     const head = (t, lead) => App.pageHead(t, lead, sub ? [["Awards & Honors", "#/awards"], [t]] : [["Awards & Honors"]], "Recognition");
     if (sub === "fellowships") {
       return { title: "Fellowships · Awards", html: head("Fellowships", "Competitive fellowships and selective research programs, as listed in the CV.") + nav("fellowships") + `
-      <section class="section tight"><div class="container"><ol class="award-timeline">${fellows.map(g => `<li class="aw-item" data-k="fellowship"><span class="aw-dot" aria-hidden="true"></span><article class="card aw-card"><p class="meta" style="margin:0">${esc(g.years)}</p><h3>${esc(g.sponsor)}</h3><p class="small" style="margin:.2rem 0 0"><em>${esc(g.title)}</em>${g.role ? ` · ${esc(g.role)}` : ""}</p>${g.amount ? `<p class="small muted" style="margin:.3rem 0 0">Award: ${esc(g.amount)}</p>` : ""}</article></li>`).join("")}</ol>
+      <section class="section tight"><div class="container"><ol class="award-timeline">${fellows.map(g => `<li class="aw-item" data-k="fellowship"><span class="aw-dot" aria-hidden="true"></span><article class="card aw-card"><p class="meta" style="margin:0">${esc(g.years)}</p><h3>${esc(g.sponsor)}</h3><p class="small muted" style="margin:0">Funder</p><p class="small" style="margin:.2rem 0 0"><em>${esc(g.title)}</em>${g.role ? ` · ${esc(g.role)}` : ""}</p></article></li>`).join("")}</ol>
       <div class="btn-row"><a class="btn ghost sm" href="#/grants">All grants &amp; funded programs ${ICON.arrow}</a></div></div></section>`, description: "Fellowships of Professor Olaniyi S. Iyiola." };
     }
     if (sub === "students") {
