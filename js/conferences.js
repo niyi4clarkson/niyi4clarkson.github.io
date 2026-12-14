@@ -131,18 +131,18 @@ SITE.conferences = [
 
   { id: "fuoye-icammda-2024", name: "ICAMMDA One-Day Seminar, Federal University Oye-Ekiti", short: "FUOYE keynote 2024", date: "2024-11-14", when: "November 14, 2024",
     where: "Department of Mathematics, Federal University Oye-Ekiti (FUOYE), Ekiti State, Nigeria", kind: "Keynote",
-    role: "Keynote speaker at a one-day seminar organized by the International Centre for Applied Mathematical Modelling and Data Analytics (ICAMMDA) with the FUOYE Department of Mathematics, at the invitation of Prof. Emmanuel Afolabi Bakare, Director of ICAMMDA. Part of the same November 2024 visit to Nigeria as his invited talk at the University of Ibadan (November 13). The two-day visit included meetings with the Head of Mathematics, the Dean and the Vice-Chancellor on future collaboration.",
+    role: "Keynote speaker at a one-day seminar organized by the International Centre for Applied Mathematical Modelling and Data Analytics (ICAMMDA) with the FUOYE Department of Mathematics, at the invitation of Prof. Emmanuel Afolabi Bakare, Director of ICAMMDA. Part of the same November 2024 visit to Nigeria as his keynote lecture at the University of Ibadan Departmental Workshop (November 13). The two-day visit included meetings with the Head of Mathematics, the Dean and the Vice-Chancellor on future collaboration.",
     talks: [
       { who: ["iyiola"], title: "Generalized Differential Equations: Numerical Solutions and Applications in Biological Models", detail: "Keynote presentation: numerical solution of generalized (fractional) differential equations and their applications in biological models.", topics: ["fnum"] }
     ],
     photoSet: "fuoye2024",
     match: {} },
 
-  { id: "ui-research-visit-2024", name: "Research visit and invited talk, Department of Mathematics, University of Ibadan", short: "University of Ibadan 2024", date: "2024-11-13", when: "November 13, 2024 (visit November 9–19, 2024)",
-    where: "Department of Mathematics, University of Ibadan, Ibadan, Nigeria", kind: "Invited talk",
-    role: "Invited speaker during a research visit to the Department of Mathematics, at the invitation of Prof. Ezekiel Olusola Ayoola, Prof. Peter Arawomo and the Head of Department, Prof. Murphy E. Egwe. Part of the same November 2024 visit to Nigeria as the ICAMMDA keynote at Federal University Oye-Ekiti (November 14).",
+  { id: "ui-research-visit-2024", name: "Departmental Workshop keynote and research visit, Department of Mathematics, University of Ibadan", short: "University of Ibadan 2024", date: "2024-11-13", when: "November 13, 2024 (visit November 9–19, 2024)",
+    where: "Department of Mathematics, University of Ibadan, Ibadan, Nigeria", kind: "Keynote / invited lecture (international)",
+    role: "Keynote/invited speaker at the Departmental Workshop during a research visit to the Department of Mathematics, at the invitation of Prof. Ezekiel Olusola Ayoola, Prof. Peter Arawomo and the Head of Department, Prof. Murphy E. Egwe. Part of the same November 2024 visit to Nigeria as the ICAMMDA keynote at Federal University Oye-Ekiti (November 14).",
     talks: [
-      { who: ["iyiola"], title: "Fractional Calculus: Numerical Solutions and Applications in Biological Models", detail: "Invited talk: numerical methods for fractional differential equations and how they help explain complex biological systems.", topics: ["fnum"] }
+      { who: ["iyiola"], title: "Fractional Calculus: Numerical Solutions and Applications in Biological Models", detail: "Keynote / invited lecture, Departmental Workshop: numerical methods for fractional differential equations and how they help explain complex biological systems.", topics: ["fnum"] }
     ],
     photoSet: "ibadan2024",
     match: {} },

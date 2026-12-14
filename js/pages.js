@@ -565,7 +565,7 @@
     const up = S.news.filter(App.isUpcoming).sort((a, b) => App.parseDate(a.date) - App.parseDate(b.date));
     const past = S.news.filter(n => !App.isUpcoming(n)).sort((a, b) => App.parseDate(b.date) - App.parseDate(a.date) || String(b.date).length - String(a.date).length);
     const types = [...new Set(S.news.map(n => n.type))];
-    const item = n => `<article class="news-item" data-type="${n.type}"><div class="d">${esc(App.fmtDate(n.date))}</div><div><span class="chip gray">${esc(S.newsTypes[n.type] || n.type)}</span><h3>${n.link ? (n.link[0] === "#" ? `<a href="${n.link}">${esc(n.title)}</a>` : ext(n.link, esc(n.title))) : esc(n.title)}</h3><p class="small" style="margin:0">${esc(n.text)}</p>${n.image ? `<img class="news-img" src="${esc(n.image)}" alt="${esc(n.imageAlt || n.title)}" loading="lazy">` : ""}${(n.students || []).length ? `<div class="chips" style="margin-top:.4rem">${n.students.map(App.studentChip).join("")}</div>` : ""}${n.gallerySet && (S.photoSets || {})[n.gallerySet] ? App.galleryHTML(S.photoSets[n.gallerySet], "nw-" + n.gallerySet) : ""}${n.slides ? `<a class="btn ghost sm" href="${esc(n.slides)}">Slides</a>` : ""}</div></article>`;
+    const item = n => `<article class="news-item" data-type="${n.type}"><div class="d">${esc(App.fmtDate(n.date))}</div><div><span class="chip gray">${esc(S.newsTypes[n.type] || n.type)}</span><h3>${n.link ? (n.link[0] === "#" ? `<a href="${n.link}">${esc(n.title)}</a>` : ext(n.link, esc(n.title))) : esc(n.title)}</h3><p class="small" style="margin:0">${esc(n.text)}</p>${n.abstract ? `<details class="small" style="margin-top:.4rem"><summary>Abstract</summary><p style="margin:.4rem 0 0">${esc(n.abstract)}</p></details>` : ""}${n.image ? (n.imageFull ? `<a href="${esc(n.imageFull)}" target="_blank" rel="noopener" aria-label="Open full-size image (new tab)"><img class="news-img" src="${esc(n.image)}" alt="${esc(n.imageAlt || n.title)}" loading="lazy"></a>` : `<img class="news-img" src="${esc(n.image)}" alt="${esc(n.imageAlt || n.title)}" loading="lazy">`) : ""}${(n.students || []).length ? `<div class="chips" style="margin-top:.4rem">${n.students.map(App.studentChip).join("")}</div>` : ""}${n.gallerySet && (S.photoSets || {})[n.gallerySet] ? App.galleryHTML(S.photoSets[n.gallerySet], "nw-" + n.gallerySet) : ""}${n.slides ? `<a class="btn ghost sm" href="${esc(n.slides)}">Slides</a>` : ""}</div></article>`;
     const years = [...new Set(past.map(n => App.parseDate(n.date).getFullYear()))];
     const id = "nw"; let tab = rest[0] === "past" ? "past" : (rest[0] === "upcoming" || up.length ? "upcoming" : "past");
     const html = App.pageHead("Talks & News", "Invited talks, conferences, awards, publications and student achievements. Upcoming items move to the past list automatically once their date has passed.", [["Talks & News"]], "News") + `
@@ -689,7 +689,7 @@
     return Object.assign({}, c, { pres, photos, awards, attendees, coOnly, topics, year: c.date.slice(0, 4), sname });
   }
   const confAll = () => S.conferences.map(confBuild).sort((a, b) => b.date.localeCompare(a.date));
-  const confSubs = L => [["", "All conferences"]].concat([...new Set(L.map(c => c.year))].map(y => [y, y])).concat([["talks", "All talks (CV)"]]);
+  const confSubs = L => [["", "All conferences"]].concat([...new Set(L.map(c => c.year))].map(y => [y, y])).concat([["keynotes", "Keynotes & invited talks"], ["talks", "All talks (CV)"]]);
   const confHead = (title, lead, crumbs) => App.pageHead(title, lead, crumbs, "Conferences & presentations");
   const topicChip = k => S.topicLabels[k] ? `<a class="chip gray" href="#/publications?topic=${k}">${esc(S.topicLabels[k])}</a>` : "";
   const who = id => id === "iyiola" ? `<span class="chip navy">O.S. Iyiola</span>` : App.studentChip(id);
@@ -703,8 +703,19 @@
       ${bits.length ? `<p class="small" style="margin:0 0 .4rem"><strong>${bits.join(" · ")}</strong></p>` : ""}
       ${c.attendees.length ? `<div class="tile-faces">${c.attendees.slice(0, 7).map(s => App.avatar(s)).join("")}</div>` : ""}</div></article>`;
   }
+  function confKeynotesPage(L) {
+    const fmt = d => { const [y, mo, da] = d.split("-"); return mo ? new Date(+y, +mo - 1, +(da || 1)).toLocaleString("en-US", da ? { month: "short", day: "numeric", year: "numeric" } : { month: "short", year: "numeric" }) : y; };
+    const K = S.news.filter(n => n.type === "keynote").sort((a, b) => b.date.localeCompare(a.date));
+    const I = S.news.filter(n => n.type === "invited").sort((a, b) => b.date.localeCompare(a.date));
+    const row = n => `<article class="news-item"><div class="d">${esc(fmt(n.date))}</div><div>${n.date > new Date().toISOString().slice(0, 10) ? `<span class="chip">Upcoming</span> ` : ""}<h3>${n.link && n.link[0] === "#" ? `<a href="${n.link}">${esc(n.title)}</a>` : esc(n.title)}</h3><p class="small" style="margin:0">${esc(n.text)}</p>${n.abstract ? `<details class="small" style="margin-top:.4rem"><summary>Abstract</summary><p style="margin:.4rem 0 0">${esc(n.abstract)}</p></details>` : ""}${n.image ? (n.imageFull ? `<a href="${esc(n.imageFull)}" target="_blank" rel="noopener" aria-label="Open full-size image (new tab)"><img class="news-img" src="${esc(n.image)}" alt="${esc(n.imageAlt || n.title)}" loading="lazy"></a>` : `<img class="news-img" src="${esc(n.image)}" alt="${esc(n.imageAlt || n.title)}" loading="lazy">`) : ""}${n.gallerySet && (S.photoSets || {})[n.gallerySet] ? App.galleryHTML(S.photoSets[n.gallerySet], "kn-" + n.gallerySet) : ""}</div></article>`;
+    return { title: "Keynotes & invited talks · Conferences", html: confHead("Keynotes &amp; invited talks", "Keynote presentations and invited talks, colloquia and panels by Prof. Iyiola, newest first.", [["Conferences", "#/conferences"], ["Keynotes & invited talks"]]) + App.subnav("conferences", confSubs(L), "keynotes", "Conference pages") + `
+      <section class="section tight"><div class="container">
+        <h2 class="conf-h">Keynote presentations (${K.length})</h2>${K.map(row).join("") || `<p class="status-box">No keynote presentations are listed yet.</p>`}
+        <h2 class="conf-h" style="margin-top:2.5rem">Invited talks, colloquia and panels (${I.length})</h2>${I.map(row).join("")}
+        <div class="btn-row"><a class="btn ghost sm" href="#/conferences/talks">All talks (CV) ${ICON.arrow}</a></div></div></section>`, description: "Keynote presentations and invited talks of Professor Olaniyi S. Iyiola." };
+  }
   function confTalksPage(L) {
-    const T = S.news.filter(n => /^(talk|invited|workshop|conference|organizer)$/.test(n.type)).sort((a, b) => b.date.localeCompare(a.date));
+    const T = S.news.filter(n => /^(keynote|talk|invited|workshop|conference|organizer)$/.test(n.type)).sort((a, b) => b.date.localeCompare(a.date));
     const fmt = d => { const [y, mo] = d.split("-"); return mo ? new Date(+y, +mo - 1, 1).toLocaleString("en-US", { month: "short" }) + " " + y : y; };
     return { title: "All talks · Conferences", html: confHead("Talks, conferences and workshops", "Prof. Iyiola's presentations and conference participation as listed in the CV, newest first. Conferences with research group photos and student presentations have their own pages.", [["Conferences", "#/conferences"], ["All talks"]]) + App.subnav("conferences", confSubs(L), "talks", "Conference pages") + `
       <section class="section tight"><div class="container"><div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Talk or event</th></tr></thead><tbody>${T.map(n => `<tr><td style="white-space:nowrap">${esc(fmt(n.date))}</td><td>${esc(S.newsTypes[n.type] || n.type)}</td><td><strong>${esc(n.title)}</strong><br><span class="small muted">${esc(n.text)}</span></td></tr>`).join("")}</tbody></table></div>
@@ -713,6 +724,7 @@
   App.route("conferences", (rest) => {
     const L = confAll(), sub = rest[0] || "";
     if (sub === "talks") return confTalksPage(L);
+    if (sub === "keynotes") return confKeynotesPage(L);
     const c = L.find(x => x.id === sub);
     if (c) {
       const i = L.indexOf(c), prev = L[i + 1], next = L[i - 1];
