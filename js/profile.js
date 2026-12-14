@@ -91,12 +91,13 @@ SITE.editorial = [
 ];
 
 SITE.leadership = [
-  { role: "Committee Chair", what: "ICM 2026 Satellite Conference, Industrial and Computational Mathematics: Interdisciplinary Approaches to Numerical Analysis and Scientific Computing, Morgan State University", years: "2026" },
+  { role: "Organizer and Chair, Local Organizing Committee", what: "ICM@ICM 2026, international satellite conference of the International Congress of Mathematicians, Industrial and Computational Mathematics: Interdisciplinary Approaches to Numerical Analysis and Scientific Computing, Morgan State University", years: "2026" },
   { role: "Chair", what: "Research and Creative Works Committee, University Council, Morgan State University", years: "2025 – 2026" },
   { role: "Co-Chair", what: "Academic and Student Affairs Committee, University Council, Morgan State University", years: "2024 – 2025" },
   { role: "SCMNS Representative", what: "University Council, Morgan State University", years: "2024 – present" },
   { role: "Deputy Director", what: "NEERLab, Department of Mathematics, Morgan State University", years: "2023 – present" },
   { role: "Chair", what: "Graduate Comprehensive Examination Committee, Department of Mathematics, Morgan State University", years: "2023 – present" },
+  { role: "Minisymposium Co-organizer", what: "Advancing Computational Frontiers: Intelligent Algorithms for Optimization and Differential Equations (MS215, MS216, MS217), 2026 SIAM Conference on Mathematics of Data Science (MDS26), Salt Lake City, Utah, with Qin Sheng, Bruce A. Wade and Abdul Khaliq", years: "2026" },
   { role: "Mini-symposium Organizer", what: "Advancing Computational Frontiers: ML/AI and Numerical Algorithms for Nonlinear Optimization and Differential Equations, SIAM/CAIMS Annual Meetings (AN25), Montréal", years: "2025" },
   { role: "Graduate Program Coordinator", what: "Professional Science Master's in Applied Mathematics, California University of Pennsylvania", years: "2020 – 2021" },
   { role: "Co-coordinator", what: "Department of Mathematics Colloquium, Clarkson University", years: "2022 – 2023" }

@@ -44,9 +44,9 @@ SITE.conferences = [
     funding: "Society of North American Scholars doctoral research grant (Amara Eze)",
     match: { pres: /SNAS/, photo: /-snas26-/ } },
 
-  { id: "siam-mds-2026", name: "SIAM Conference on Mathematics of Data Science (MDS26)", short: "SIAM MDS26", date: "2026-11-19", when: "November 2026",
-    where: "Salt Lake City, Utah", kind: "Conference",
-    role: "Attended with Ph.D. student Amara Eze, who gave a talk on a self-adaptive inertial Mann-type algorithm for image reconstruction.",
+  { id: "siam-mds-2026", name: "SIAM Conference on Mathematics of Data Science (MDS26)", short: "SIAM MDS26", date: "2026-11-19", when: "November 16–20, 2026",
+    where: "Salt Lake City, Utah", kind: "Conference (minisymposium co-organizer)",
+    role: "Co-organizer, with Qin Sheng (Baylor University), Bruce A. Wade (University of Louisiana at Lafayette) and Abdul Khaliq (Middle Tennessee State University), of the three-session minisymposium “Advancing Computational Frontiers: Intelligent Algorithms for Optimization and Differential Equations” (MS215, MS216, MS217), on machine learning, data approximation and AI-driven methods combined with numerical algorithms for nonlinear optimization and differential equations. Attended with Ph.D. student Amara Eze, who gave a talk on a self-adaptive inertial Mann-type algorithm for image reconstruction.",
     match: { pres: /MDS26/, photo: /-mds26-/ } },
 
   { id: "icerm-september-2026", name: "ICERM Workshop: Extreme and Rare Events: Modeling, Algorithms, and Applications", short: "ICERM, September 2026", date: "2026-09-14", when: "September 2026",
@@ -68,9 +68,9 @@ SITE.conferences = [
     match: { pres: /NSEA/, award: /NSEA/ } },
 
   { id: "icm-satellite-2026", name: "ICM 2026 Satellite Conference: Industrial and Computational Mathematics (ICM@ICM)", short: "ICM Satellite 2026", date: "2026-06-01", when: "June 1–5, 2026",
-    where: "Department of Mathematics, Morgan State University, Baltimore, Maryland", kind: "Conference (organizer)",
-    role: "Committee Chair and organizer of “Industrial and Computational Mathematics: Interdisciplinary Approaches to Numerical Analysis and Scientific Computing”, a satellite conference of the International Congress of Mathematicians.",
-    project: "icm-satellite-2026",
+    where: "Department of Mathematics, Morgan State University, Baltimore, Maryland", kind: "International conference (organizer and chair)",
+    role: "Organizer and Chair of the Local Organizing Committee (with Dr. Guoping Zhang, Dr. Najat Ziyadi, Dr. Jemal Mohammed-Awel and Dr. Isabella Kemajou-Brown) of “Industrial and Computational Mathematics: Interdisciplinary Approaches to Numerical Analysis and Scientific Computing”, a satellite conference of the International Congress of Mathematicians.",
+    project: "icm-satellite-2026", photoSet: "icm2026",
     match: { pres: /ICM 2026 Satellite|ICM@ICM/, photo: /-icmicm26-/, award: /ICM\) Satellite/ } },
 
   { id: "caarms-2026", name: "CAARMS 2026: Conference for African-American Researchers in the Mathematical Sciences", short: "CAARMS 2026", date: "2026-06-29", when: "June 2026",

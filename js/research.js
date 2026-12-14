@@ -250,7 +250,7 @@ SITE.projects = [
     id: "icm-satellite-2026", featured: true,
     title: "Industrial and Computational Mathematics: Interdisciplinary Approaches to Numerical Analysis and Scientific Computing (ICM@ICM)",
     program: "Satellite Conference of the 2026 International Congress of Mathematicians, Department of Mathematics, Morgan State University",
-    dates: "June 2026", role: "Committee Chair and Organizer",
+    dates: "June 1–5, 2026", role: "Organizer and Chair, Local Organizing Committee", gallery: [{"src": "assets/images/news/gallery/icm-satellite-2026-flyer.jpg", "thumb": "assets/images/news/gallery/icm-satellite-2026-flyer-sm.jpg", "caption": "Conference flyer: ICM@ICM, Industrial and Computational Mathematics, Department of Mathematics, Morgan State University, June 1–5, 2026 (Prof. Iyiola, chair of the Local Organizing Committee)", "alt": "ICM@ICM 2026 conference flyer listing session topics and the local organizing committee"}],
     summary: "A satellite conference of the International Congress of Mathematicians hosted by the Department of Mathematics at Morgan State University, bringing together researchers in numerical analysis and scientific computing. Ph.D. student Samson Ajibade received First Place for Outstanding Graduate Oral Presentation at the conference.",
     students: ["samson-ajibade"], direction: "numerical-analysis"
   },
