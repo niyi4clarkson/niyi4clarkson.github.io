@@ -63,22 +63,23 @@
     pubs.forEach(p => { if (p.featured) (featuredGroups[p.featured] = featuredGroups[p.featured] || []).push(p); });
     const studs = visibleStudents().filter(s => pubs.some(p => (p.students || []).includes(s.id)));
     const q = qs();
-    const psubs = [["", "Journal articles"], ["themes", `Papers by topic (${Object.keys(S.topicLabels).length})`], ["forthcoming", `Submitted &amp; in preparation (${S.submitted.length + S.inPreparation.length})`], ["books", `Books (${S.books.length})`]];
+    const psubs = [["", "Journal articles"], ["themes", `Papers by topic (${Object.keys(S.topicLabels).length})`], ["forthcoming", `Preprints, submitted &amp; in preparation (${(S.preprints || []).length + S.submitted.length + S.inPreparation.length})`], ["books", `Books (${S.books.length})`]];
     const psub = App.pick(psubs, rest[0] || "");
     if (psub) {
       const body = {
         themes: `<p class="small muted">All ${pubs.length} publications, grouped by research topic. A paper can appear under more than one topic. Open a topic to see its papers, or filter the library by topic.</p>
           <div class="topic-grid">${Object.keys(S.topicLabels).map(k => { const L = pubs.filter(p => p.topics.includes(k)).sort((a, b) => b.year - a.year || a.cvNo - b.cvNo); return `<details class="card topic-card"><summary><span class="topic-n">${L.length}</span><span>${esc(S.topicLabels[k])}</span></summary><ol class="clean small">${L.map(p => `<li><a href="#/publications?id=${p.id}">${esc(p.title)}</a> <span class="muted">${esc(p.journal)}, ${p.year}</span></li>`).join("")}</ol><a class="btn ghost sm" href="#/publications?topic=${k}">Open in library ${ICON.arrow}</a></details>`; }).join("")}</div>`,
-        forthcoming: `<div data-tabs>${App.tabsHTML("pf", [["sub", `Submitted (${S.submitted.length})`], ["prep", `In preparation (${S.inPreparation.length})`]], "sub")}
-          ${App.panel("pf", "sub", "sub", `<p class="small muted">Under review; not yet accepted. Titles as listed in the CV.</p><ul class="pub-list">${S.submitted.map(p => `<li class="pub"><div class="yr">Sub.</div><div><div class="t">${esc(p.title)}</div><div class="a">${esc(p.authors.join(", "))}</div><div class="j">${esc(p.venue)}</div>${(p.students || []).length ? `<div class="chips">${p.students.map(App.studentChip).join("")}</div>` : ""}</div></li>`).join("")}</ul>`)}
-          ${App.panel("pf", "prep", "sub", `<p class="small muted">Ongoing projects. Results are not yet published.</p><ul class="ticks">${S.inPreparation.map(p => `<li>${esc(p.title)} <span class="muted">(with ${esc(p.with)})</span></li>`).join("")}</ul>`)}</div>`,
+        forthcoming: `<div data-tabs>${App.tabsHTML("pf", [["pre", `Preprints (${(S.preprints || []).length})`], ["sub", `Submitted (${S.submitted.length})`], ["prep", `In preparation (${S.inPreparation.length})`]], "pre")}
+          ${App.panel("pf", "pre", "pre", `<p class="small muted">Publicly posted preprints (arXiv, SSRN), as listed on Google Scholar. Not yet peer-reviewed publications.</p><ul class="pub-list">${(S.preprints || []).map(p => `<li class="pub"><div class="yr">${p.year}</div><div><div class="t">${esc(p.title)}</div><div class="a">${esc(p.authors.join(", "))}</div><div class="j">${esc(p.venue)}</div>${(p.students || []).length ? `<div class="chips">${p.students.map(App.studentChip).join("")}</div>` : ""}<div class="acts">${ext(p.url, ICON.ext + " View preprint", "btn ghost sm")}</div></div></li>`).join("")}</ul>`)}
+          ${App.panel("pf", "sub", "pre", `<p class="small muted">Under review; not yet accepted. Titles as listed in the CV.</p><ul class="pub-list">${S.submitted.map(p => `<li class="pub"><div class="yr">Sub.</div><div><div class="t">${esc(p.title)}</div><div class="a">${esc(p.authors.join(", "))}</div><div class="j">${esc(p.venue)}</div>${(p.students || []).length ? `<div class="chips">${p.students.map(App.studentChip).join("")}</div>` : ""}${p.url ? `<div class="acts">${ext(p.url, ICON.ext + " View preprint", "btn ghost sm")}</div>` : ""}</div></li>`).join("")}</ul>`)}
+          ${App.panel("pf", "prep", "pre", `<p class="small muted">Ongoing projects. Results are not yet published.</p><ul class="ticks">${S.inPreparation.map(p => `<li>${esc(p.title)} <span class="muted">(with ${esc(p.with)})</span></li>`).join("")}</ul>`)}</div>`,
         books: `<ul class="ticks">${S.books.map(b => `<li><em>${esc(b.title)}</em>. ${esc(b.publisher)}, ${b.year}.${b.isbn ? " ISBN " + esc(b.isbn) + "." : ""}</li>`).join("")}</ul>`
       }[psub];
       const label = psubs.find(x => x[0] === psub)[1].replace(/ \(\d+\)$/, "");
       return { title: label.replace("&amp;", "&") + " · Publications", html: App.pageHead("Publications", "", [["Publications", "#/publications"], [label.replace("&amp;", "&")]], "Publication library") + App.subnav("publications", psubs, psub, "Publication pages") + `<section class="section tight"><div class="container">${body}</div></section>`,
         after: root => { const box = $("[data-tabs]", root); if (box) App.tabs(box); } };
     }
-    const html = App.pageHead("Publications", `${pubs.length} entries from the CV, including ${pubs.filter(p => p.type === "Journal article").length} refereed journal articles. Search, filter and export citations in BibTeX.`, [["Publications"]], "Publication library") + App.subnav("publications", psubs, "", "Publication pages") + `
+    const html = App.pageHead("Publications", `${pubs.length} entries from the CV and Google Scholar, including ${pubs.filter(p => p.type === "Journal article").length} journal articles. Citation counts from Google Scholar (${esc((S.scholarSync || {}).date || "")}). Search, filter and export citations in BibTeX.`, [["Publications"]], "Publication library") + App.subnav("publications", psubs, "", "Publication pages") + `
     <section class="section tight"><div class="container">
       <details class="note-box more"><summary><strong>About this list</strong></summary> ${esc(S.publicationsNote)} Bibliographic details come from the CV. Entries with a DOI link to the publisher; entries marked “publisher-verified” have been confirmed against the publisher record. Full texts are linked only where they may legally be shared.</details>
       <form class="filters" id="pub-filters" role="search" aria-label="Filter publications" onsubmit="return false">
@@ -89,7 +90,7 @@
         <div><label for="f-journal">Journal</label><select id="f-journal"><option value="">All journals</option>${journals.map(j => `<option value="${esc(j)}">${esc(j)} (${jcount[j]})</option>`).join("")}</select></div>
         <div><label for="f-student">Student coauthor</label><select id="f-student"><option value="">Any</option><option value="__any">Any research-group student</option>${studs.map(s => `<option value="${s.id}"${q.get("student") === s.id ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
         <div><label for="f-type">Type</label><select id="f-type"><option value="">All types</option>${types.map(t => `<option>${esc(t)}</option>`).join("")}</select></div>
-        <div><label for="f-sort">Sort by</label><select id="f-sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title (A–Z)</option><option value="journal">Journal (A–Z)</option></select></div>
+        <div><label for="f-sort">Sort by</label><select id="f-sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title (A–Z)</option><option value="journal">Journal (A–Z)</option><option value="cites">Most cited (Google Scholar)</option></select></div>
         <div class="wide checks"><label class="small" style="text-transform:none;letter-spacing:0;margin:0"><input type="checkbox" id="f-marked"> Corresponding / first / last author (†)</label><label class="small" style="text-transform:none;letter-spacing:0;margin:0"><input type="checkbox" id="f-grad"> Graduate-student coauthor (*)</label><label class="small" style="text-transform:none;letter-spacing:0;margin:0"><input type="checkbox" id="f-doi"> Has DOI</label><button type="button" class="btn ghost sm" id="f-reset">Reset filters</button></div>
       </form>
       <div class="result-bar"><span id="pub-count" aria-live="polite"></span><span class="btn-row" style="margin:0"><button type="button" class="btn sm" id="bib-filtered">${ICON.download} BibTeX for these results</button><button type="button" class="btn ghost sm" id="bib-all">${ICON.download} Download All Publications as BibTeX</button></span></div>
@@ -116,7 +117,7 @@
         if (hasDoi && !p.doi) return false;
         return true;
       });
-      const cmp = { new: (a, b) => b.year - a.year || a.cvNo - b.cvNo, old: (a, b) => a.year - b.year || b.cvNo - a.cvNo, title: (a, b) => a.title.localeCompare(b.title), journal: (a, b) => a.journal.localeCompare(b.journal) || b.year - a.year };
+      const cmp = { new: (a, b) => b.year - a.year || a.cvNo - b.cvNo, old: (a, b) => a.year - b.year || b.cvNo - a.cvNo, title: (a, b) => a.title.localeCompare(b.title), cites: (a, b) => (b.scholarCites || 0) - (a.scholarCites || 0) || b.year - a.year, journal: (a, b) => a.journal.localeCompare(b.journal) || b.year - a.year };
       return list.sort(cmp[sort]);
     }
     function item(p) {
@@ -124,7 +125,7 @@
       const view = p.url || (p.doi ? "https://doi.org/" + p.doi : null);
       return `<li class="pub" id="${p.id}"><div class="yr">${p.year}</div><div>
         <div class="t">${esc(p.title)}</div><div class="a">${App.authorsHTML(p)}</div>
-        <div class="j">${esc(p.journal)}${p.details ? ", " + esc(p.details) : ""}${p.type !== "Journal article" ? ` <span class="chip gray">${esc(p.type)}</span>` : ""}${p.verified ? ` <span class="chip navy" title="${esc(p.verified)}">Publisher-verified</span>` : ""}</div>
+        <div class="j">${esc(p.journal)}${p.details ? ", " + esc(p.details) : ""}${p.type !== "Journal article" ? ` <span class="chip gray">${esc(p.type)}</span>` : ""}${p.verified ? ` <span class="chip navy" title="${esc(p.verified)}">Publisher-verified</span>` : ""}${p.source === "scholar" ? ` <span class="chip gray" title="Listed on the Google Scholar profile; not in the CV publication list">From Google Scholar</span>` : ""}${p.scholarCites ? ` <span class="chip" title="Google Scholar citation count, ${esc((S.scholarSync || {}).date || "")}">Cited by ${p.scholarCites}</span>` : ""}</div>
         <div class="chips" style="margin-top:.4rem">${p.topics.map(t => `<a class="chip gray" href="#/publications?topic=${t}">${esc(S.topicLabels[t])}</a>`).join("")}</div>
         <div class="acts">
           ${view ? ext(view, ICON.ext + " View Publication", "btn ghost sm") : ""}

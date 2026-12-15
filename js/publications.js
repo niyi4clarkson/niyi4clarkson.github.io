@@ -151,7 +151,7 @@ SITE.publicationsNote = "In the CV, † marks corresponding and/or first/last au
    method ..." already appears as published (Optimization, 2025), so it is not repeated. */
 SITE.submitted = [
   { title: "A Memory-Dependent Regression Framework for Economic Growth Modeling and Forecasting", authors: ["G. Ndiwari", "O.S. Iyiola"], venue: "Submitted, December 2026 (under review)", students: ["godgift-ndiwari"], areas: ["sciml"] },
-  { title: "A new and robust L-stable generalized exponential integrator for nonlocal reaction-diffusion systems", authors: ["M.U. Wickramasinghe", "O.S. Iyiola"], venue: "Submitted to Computers and Mathematics with Applications", students: ["madushi-wickramasinghe"], areas: ["numerical"] },
+  { title: "A new and robust L-stable generalized exponential integrator for nonlocal reaction-diffusion systems", authors: ["M.U. Wickramasinghe", "O.S. Iyiola"], url: "https://ssrn.com/abstract=6873981", venue: "Submitted to Computers and Mathematics with Applications", students: ["madushi-wickramasinghe"], areas: ["numerical"] },
   { title: "Strongly convergent double-inertial algorithm with Armijo-like line search rule for solving split feasibility problems in Banach spaces", authors: ["R. Bin", "G. Cai", "Y. Shehu", "O.S. Iyiola"], venue: "Submitted to Journal of Optimization Theory and Applications", students: [], areas: ["optimization"] },
   { title: "The subgradient extragradient method with self-adaptive stepsize for solving pseudomonotone equilibrium problems in Hilbert spaces", authors: ["D.V. Thong", "O.S. Iyiola", "Y. Shehu", "H.N. Dang", "T-A Nguyen"], venue: "Submitted to Journal of Scientific Computing", students: [], areas: ["optimization"] }
 ];
@@ -281,4 +281,514 @@ SITE.pubTopics = {
   p101: ["incl"],
   p102: ["bio"]
 };
+
+/* ---- Google Scholar sync (Dec 15 2026, profile T9hG_F0AAAAJ) ----
+   scholarCites: citation counts from Google Scholar on that date.
+   Articles with source:"scholar" are on the Google Scholar profile but not in the CV list. */
+SITE.scholarSync = { date: "December 15, 2026", url: "https://scholar.google.com/citations?user=T9hG_F0AAAAJ&hl=en" };
+(function () { const C = {"p089": 212, "p050": 203, "p034": 150, "p099": 139, "p098": 121, "p056": 115, "p082": 104, "p055": 103, "p061": 99, "p052": 96, "p032": 94, "p060": 86, "p091": 83, "p083": 81, "p053": 76, "p066": 73, "p031": 68, "p073": 65, "p068": 63, "p054": 60, "p078": 59, "p086": 59, "p030": 57, "p094": 56, "p090": 54, "p058": 52, "p096": 50, "p084": 40, "p095": 38, "p074": 37, "p057": 33, "p077": 33, "p042": 31, "p080": 31, "p062": 30, "p021": 28, "p044": 27, "p072": 27, "p029": 26, "p087": 25, "p036": 23, "p076": 23, "p075": 22, "p092": 22, "p027": 21, "p069": 21, "p070": 21, "p088": 20, "p022": 19, "p038": 18, "p059": 18, "p071": 18, "p085": 18, "p040": 17, "p028": 17, "p043": 17, "p018": 16, "p047": 15, "p067": 14, "p081": 14, "p026": 13, "p039": 13, "p093": 12, "p101": 12, "p016": 11, "p079": 11, "p024": 10, "p041": 10, "p033": 10, "p102": 9, "p023": 9, "p045": 9, "p048": 9, "p097": 9, "p025": 7, "p037": 6, "p065": 6, "p010": 5, "p011": 4, "p015": 4, "p064": 4, "p008": 3, "p009": 3, "p013": 3, "p014": 3, "p035": 3, "p051": 3, "p020": 2, "p046": 2, "p003": 1, "p012": 1, "p005": 1, "p004": 1, "p007": 1, "p019": 1, "p017": 1, "p049": 1, "p002": 0, "p001": 0, "p006": 0}; SITE.publications.forEach(p => { if (C[p.id] != null) p.scholarCites = C[p.id]; }); })();
+SITE.publications = SITE.publications.concat([
+{
+"id": "g001",
+"cvNo": 901,
+"title": "Generalised homotopy analysis method (q-HAM) for solving foam drainage equation of time fractional type",
+"authors": [
+"O.S. Iyiola",
+"M.E. Soh",
+"C.D. Enyi"
+],
+"journal": "Mathematics in Engineering, Science & Aerospace (MESA)",
+"details": "4(4), 429",
+"year": 2013,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 55
+},
+{
+"id": "g002",
+"cvNo": 902,
+"title": "Approximate and generalized solutions of conformable type Coudrey–Dodd–Gibbon–Sawada–Kotera equation",
+"authors": [
+"M. Senol",
+"L. Akinyemi",
+"A. Ata",
+"O.S. Iyiola"
+],
+"journal": "International Journal of Modern Physics B",
+"details": "2150021",
+"year": 2021,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 50
+},
+{
+"id": "g003",
+"cvNo": 903,
+"title": "A numerical study of ito equation and Sawada-Kotera equation both of time-fractional type",
+"authors": [
+"O.S. Iyiola"
+],
+"journal": "Advances in Mathematics: Scientific Journal",
+"details": "2(2), 71–79",
+"year": 2013,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 47
+},
+{
+"id": "g004",
+"cvNo": 904,
+"title": "Analytical solutions of time-fractional models for homogeneous Gardner equation and non-homogeneous differential equations",
+"authors": [
+"O.S. Iyiola",
+"O.G. Olayinka"
+],
+"journal": "Ain Shams Engineering Journal",
+"details": "5(3), 999–1004",
+"year": 2014,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 42
+},
+{
+"id": "g005",
+"cvNo": 905,
+"title": "The fractional Rosenau–Hyman model and its approximate solution",
+"authors": [
+"O.S. Iyiola",
+"G.O. Ojo",
+"O. Mmaduabuchi"
+],
+"journal": "Alexandria Engineering Journal",
+"details": "55(2), 1655–1659",
+"year": 2016,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 39
+},
+{
+"id": "g006",
+"cvNo": 906,
+"title": "An effective homotopy analysis method to solve the cubic isothermal auto-catalytic chemical system",
+"authors": [
+"K.M. Saad",
+"O.S. Iyiola",
+"P. Agarwal"
+],
+"journal": "AIMS Mathematics",
+"details": "3(1), 183",
+"year": 2018,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 30
+},
+{
+"id": "g007",
+"cvNo": 907,
+"title": "Analytical study of (3+1)-dimensional fractional-reaction diffusion trimolecular models",
+"authors": [
+"L. Akinyemi",
+"O.S. Iyiola"
+],
+"journal": "International Journal of Applied and Computational Mathematics",
+"details": "7(3), 92",
+"year": 2021,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 27
+},
+{
+"id": "g008",
+"cvNo": 908,
+"title": "Strong convergence theorem for solving split equality fixed point problem which does not involve the prior knowledge of operator norms",
+"authors": [
+"Y. Shehu",
+"F.U. Ogbuisi",
+"O.S. Iyiola"
+],
+"journal": "Bulletin of the Iranian Mathematical Society",
+"details": "43(2), 349",
+"year": 2017,
+"areas": [
+"optimization"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 23
+},
+{
+"id": "g009",
+"cvNo": 909,
+"title": "New analytical solutions and approximate solution of the space-time conformable Sharma-Tasso-Olver equation",
+"authors": [
+"O. Tasbozan",
+"Y. Cenesiz",
+"A. Kurt",
+"O.S. Iyiola"
+],
+"journal": "Progress in Fractional Differentiation and Applications",
+"details": "4(4), 519–531",
+"year": 2018,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 17
+},
+{
+"id": "g010",
+"cvNo": 910,
+"title": "On metric type spaces and fixed point theorems",
+"authors": [
+"O.S. Iyiola",
+"Y.U. Gaba"
+],
+"journal": "Applied Mathematical Sciences",
+"details": "8(79), 3905–3920",
+"year": 2014,
+"areas": [
+"optimization"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 16
+},
+{
+"id": "g011",
+"cvNo": 911,
+"title": "q-Homotopy analysis method and application to fingero-imbibition phenomena in double phase flow through porous media",
+"authors": [
+"O.S. Iyiola"
+],
+"journal": "Asian Journal of Current Engineering and Maths",
+"details": "2(4)",
+"year": 2013,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 14
+},
+{
+"id": "g012",
+"cvNo": 912,
+"title": "Modified viscosity implicit rules for nonexpansive mappings in Hilbert spaces",
+"authors": [
+"G. Cai",
+"Y. Shehu",
+"O.S. Iyiola"
+],
+"journal": "Journal of Fixed Point Theory and Applications",
+"details": "19(4), 2831–2846",
+"year": 2017,
+"areas": [
+"optimization"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 12
+},
+{
+"id": "g013",
+"cvNo": 913,
+"title": "Viscosity iterative algorithms for fixed point problems of asymptotically nonexpansive mappings in the intermediate sense and variational inequality problems in Banach spaces",
+"authors": [
+"G. Cai",
+"Y. Shehu",
+"O.S. Iyiola"
+],
+"journal": "Numerical Algorithms",
+"details": "76(2), 521–553",
+"year": 2017,
+"areas": [
+"optimization"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 12
+},
+{
+"id": "g014",
+"cvNo": 914,
+"title": "Solving k-fractional Hilfer differential equations via combined fractional integral transform methods",
+"authors": [
+"O.S. Iyiola"
+],
+"journal": "British Journal of Mathematics & Computer Science",
+"details": "4(10), 1427",
+"year": 2014,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 12
+},
+{
+"id": "g015",
+"cvNo": 915,
+"title": "Approximate Analytical Study of Fingero-Imbibition phenomena of time-fractional type in double phase flow through porous media",
+"authors": [
+"O.S. Iyiola",
+"S.B. Folarin"
+],
+"journal": "European Journal of Pure and Applied Mathematics",
+"details": "7(2), 210–229",
+"year": 2014,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 12
+},
+{
+"id": "g016",
+"cvNo": 916,
+"title": "A Comparison Results of Some Analytical Solutions of Model in Double Phase Flow through Porous Media",
+"authors": [
+"O.S. Iyiola",
+"G.O. Ojo",
+"J.D. Audu"
+],
+"journal": "J. Math. Syst. Sci",
+"details": "4, 275–284",
+"year": 2014,
+"areas": [
+"numerical"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 5
+},
+{
+"id": "g017",
+"cvNo": 917,
+"title": "Causality and invertibility of autoregressive integrated moving average (ARIMA) model",
+"authors": [
+"S.B. Folarin",
+"O.S. Iyiola"
+],
+"journal": "Asian journal of current engineering and maths",
+"details": "1(7), 260–266",
+"year": 2013,
+"areas": [
+"sciml"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 5
+},
+{
+"id": "g018",
+"cvNo": 918,
+"title": "Advances in the study of metric type spaces",
+"authors": [
+"Y.U. Gaba",
+"O.S. Iyiola"
+],
+"journal": "Appl. Math. Sci",
+"details": "9, 4179–4190",
+"year": 2015,
+"areas": [
+"optimization"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 4
+},
+{
+"id": "g019",
+"cvNo": 919,
+"title": "A new iterative scheme for common solution of equilibrium problems, variational inequalities and fixed point of k-strictly pseudocontractive mappings in Hilbert spaces",
+"authors": [
+"C.D. Enyi",
+"O.S. Iyiola"
+],
+"journal": "Br. J. Math. Comput. Sci",
+"details": "4(4), 512–527",
+"year": 2014,
+"areas": [
+"optimization"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 1
+},
+{
+"id": "g020",
+"cvNo": 920,
+"title": "Strong convergence of a modified Mann iterative scheme for fixed point of k-strictly pseudo-contractive mappings in Hilbert spaces",
+"authors": [
+"C.D. Enyi",
+"O.S. Iyiola",
+"M.E. Soh"
+],
+"journal": "Asian Journal of Current Engineering and Maths",
+"details": "2(4), 255–259",
+"year": 2013,
+"areas": [
+"optimization"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 1
+},
+{
+"id": "g021",
+"cvNo": 921,
+"title": "Convergence of hybrid viscosity and steepest-descent methods for pseudocontractive mappings and nonlinear Hammerstein equations",
+"authors": [
+"Y. Shehu",
+"O.S. Iyiola"
+],
+"journal": "Acta Mathematica Scientia",
+"details": "38(2), 610–626",
+"year": 2018,
+"areas": [
+"optimization"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 0
+},
+{
+"id": "g022",
+"cvNo": 922,
+"title": "A strong convergence theorem for variational inequalities, equilibrium problems and fixed point problems of k-strictly pseudo-contractive mappings in Hilbert spaces",
+"authors": [
+"O.S. Iyiola",
+"C.D. Enyi"
+],
+"journal": "JP Journal of Fixed Point Theory and Applications",
+"details": "9(1), 27",
+"year": 2014,
+"areas": [
+"optimization"
+],
+"students": [],
+"type": "Journal article",
+"source": "scholar",
+"scholarCites": 0
+}
+]);
+Object.assign(SITE.pubTopics, {"g001": ["fan"], "g002": ["fan"], "g003": ["fan"], "g004": ["fan"], "g005": ["fan"], "g006": ["fan"], "g007": ["fan"], "g008": ["split", "fp"], "g009": ["fan"], "g010": ["fp"], "g011": ["fan"], "g012": ["fp", "vi"], "g013": ["fp", "vi"], "g014": ["fan"], "g015": ["fan"], "g016": ["fan"], "g017": [], "g018": ["fp"], "g019": ["fp", "eq", "vi"], "g020": ["fp"], "g021": ["fp"], "g022": ["fp", "eq", "vi"]});
+SITE.preprints = [
+{
+"title": "A Discrete-Time Model of the Academic Pipeline in Mathematical Sciences with Constrained Hiring in the United States",
+"authors": [
+"O. Babasola",
+"O. Adeyemi",
+"R. Buckmire",
+"D. Gao",
+"M. Hallare",
+"O.S. Iyiola",
+"et al."
+],
+"venue": "arXiv preprint arXiv:2602.12188 (2026)",
+"url": "https://arxiv.org/abs/2602.12188",
+"year": 2026,
+"students": []
+},
+{
+"title": "A dynamical model of the US mathematics graduate degree pipeline",
+"authors": [
+"C.M. Topaz",
+"O. Babasola",
+"R. Buckmire",
+"D. Gao",
+"M. Hallare",
+"O.S. Iyiola",
+"et al."
+],
+"venue": "arXiv preprint arXiv:2601.08525 (2026)",
+"url": "https://arxiv.org/abs/2601.08525",
+"year": 2026,
+"students": []
+},
+{
+"title": "Three-Operator Splitting Method with Two-Step Inertial Extrapolation",
+"authors": [
+"O.S. Iyiola",
+"L.O. Jolaoso",
+"Y. Shehu"
+],
+"venue": "arXiv preprint arXiv:2410.01099 (2024)",
+"url": "https://arxiv.org/abs/2410.01099",
+"year": 2024,
+"students": []
+},
+{
+"title": "Efficient Second-Order Accurate Hybrid Stiff Integrator with Dimensional Splitting for Reaction-Diffusion Systems: Applications to Marine and Ecological Systems",
+"authors": [
+"S. Rasheed",
+"O.S. Iyiola",
+"B.A. Wade"
+],
+"venue": "SSRN 6511958 (2026)",
+"url": "https://ssrn.com/abstract=6511958",
+"year": 2026,
+"students": [
+"saburi-rasheed"
+]
+},
+{
+"title": "A Second-Order Accurate Integrating Factor Strang Splitting Type Exponential Integrator for Two-Component Coupled Reaction-Diffusion Systems",
+"authors": [
+"S. Rasheed",
+"O.S. Iyiola",
+"B.A. Wade"
+],
+"venue": "SSRN 5339024 (2025)",
+"url": "https://ssrn.com/abstract=5339024",
+"year": 2025,
+"students": [
+"saburi-rasheed"
+]
+}
+];
 SITE.publications.forEach(p => { p.topics = SITE.pubTopics[p.id] || []; });

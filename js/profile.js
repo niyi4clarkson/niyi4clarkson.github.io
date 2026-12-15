@@ -36,13 +36,13 @@ SITE.profile = {
   },
   /* Citation metrics: a dated snapshot, NOT live data. Update numbers and date together. */
   metrics: {
-    asOf: "December 2026",
-    source: "CV and Google Scholar (snapshot)",
+    asOf: "December 15, 2026",
+    source: "Google Scholar profile and CV",
     items: [
-      { value: "100", label: "Refereed journal articles" },
-      { value: "3,886", label: "Citations (Google Scholar)" },
-      { value: "35", label: "h-index" },
-      { value: "85", label: "i10-index" },
+      { value: "123", label: "Journal articles (CV and Google Scholar)" },
+      { value: "3,925", label: "Citations (Google Scholar; 2,994 since 2021)" },
+      { value: "35", label: "h-index (29 since 2021)" },
+      { value: "85", label: "i10-index (72 since 2021)" },
       { value: "Top 2%", label: "World's top 2% scientists, Stanford/Elsevier ranking, 2021–2025" }
     ]
   }
@@ -50,7 +50,7 @@ SITE.profile = {
 
 SITE.biography = [
   "Olaniyi Samuel Iyiola is Professor of Mathematics at Morgan State University in Baltimore, Maryland, where he was promoted to full professor in 2025 after joining the department as Associate Professor in 2023. His research lies at the interface of numerical analysis, nonlinear operator theory, approximation theory and computational learning. He designs algorithms for problems in which nonlocality, nonlinear constraints and high-dimensional structure make classical methods inadequate or prohibitively expensive, and he seeks mathematical guarantees for their stability, accuracy and efficiency.",
-  "His work follows three connected directions: the numerical analysis of nonlocal (fractional) evolution equations and the rational approximation of special functions such as the Mittag-Leffler function; accelerated and adaptive algorithms for variational inequalities, monotone inclusions, equilibrium problems and hierarchical optimization; and mathematically grounded scientific machine learning, inverse problems and mathematical biology. His publication record includes 100 refereed journal articles, and he has been listed among the top 2% of scientists worldwide (Stanford University and Elsevier ranking) for 2021–2025.",
+  "His work follows three connected directions: the numerical analysis of nonlocal (fractional) evolution equations and the rational approximation of special functions such as the Mittag-Leffler function; accelerated and adaptive algorithms for variational inequalities, monotone inclusions, equilibrium problems and hierarchical optimization; and mathematically grounded scientific machine learning, inverse problems and mathematical biology. His publication record includes more than 120 journal articles, cited more than 3,900 times on Google Scholar, and he has been listed among the top 2% of scientists worldwide (Stanford University and Elsevier ranking) for 2021–2025.",
   "Professor Iyiola earned a Ph.D. in Computational and Applied Mathematics from the University of Wisconsin–Milwaukee in 2017, with a dissertation on exponential integrator methods for nonlinear fractional reaction-diffusion models under the supervision of Bruce Wade. He also holds an MBA in Business Analytics from California University of Pennsylvania, an M.S. in Applied Mathematics from the African University of Science and Technology in Abuja, a B.S. in Applied Mathematics from the University of Nigeria, Nsukka, and a postgraduate certification in Advanced Data Analysis from the National Center for Advancing Translational Sciences (NIH AIM-AHEAD program).",
   "Before Morgan State, he held faculty appointments at Clarkson University, California University of Pennsylvania and Minnesota State University Moorhead, and earlier served as a lecturer and research assistant at King Fahd University of Petroleum and Minerals in Saudi Arabia. His career thus spans Africa, the Middle East and North America.",
   "A committed mentor, he supervises doctoral, master's and undergraduate researchers whose work has earned Three Minute Thesis, poster, oral presentation and dissertation awards. He received Morgan State University's Excellence in Research Award and Faculty Mentoring Award in 2026. He serves on several editorial boards, including as Associate Editor for Frontiers in Physics and Frontiers in Applied Mathematics and Statistics, and was Committee Chair for the 2026 International Congress of Mathematicians Satellite Conference hosted at Morgan State University."
